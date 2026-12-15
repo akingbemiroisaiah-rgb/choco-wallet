@@ -146,6 +146,12 @@
     .transaction-dialog-copy { margin: 7px 0 18px; color: var(--muted); font-size: 11px; line-height: 1.55; }
     .transaction-form { display: grid; gap: 10px; }
     .transaction-form label { color: #344054; font-size: 10px; font-weight: 750; }
+    .transaction-field { display: grid; gap: 6px; }
+    .transaction-select, .transaction-text-input { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid #d0d5dd; border-radius: 10px; outline: 0; background: #fff; color: var(--ink); font: inherit; font-size: 12px; }
+    .transaction-select:focus, .transaction-text-input:focus { border-color: #84adff; box-shadow: 0 0 0 3px rgb(21 94 239 / 12%); }
+    .transaction-select.invalid, .transaction-text-input.invalid { border-color: #f04438; }
+    .transaction-field-hint { margin: -1px 0 0; color: var(--quiet); font-size: 9px; line-height: 1.4; }
+    .transaction-fields-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .transaction-amount-wrap { display: flex; height: 51px; align-items: center; gap: 9px; padding: 0 13px; border: 1px solid #d0d5dd; border-radius: 10px; background: #fff; transition: border-color .15s, box-shadow .15s; }
     .transaction-amount-wrap:focus-within { border-color: #84adff; box-shadow: 0 0 0 3px rgb(21 94 239 / 12%); }
     .transaction-amount-wrap.invalid { border-color: #f04438; }
@@ -276,6 +282,7 @@
       .balance-bottom { flex-wrap: wrap; }
       .balance-bottom .locked { margin-left: auto; }
       .transaction-title { font-size: 8px; }
+      .transaction-fields-grid { grid-template-columns: 1fr; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
     [hidden] { display: none !important; }
@@ -550,6 +557,12 @@
       <div id="transaction-amount-step">
         <p class="transaction-dialog-copy" id="transaction-copy">Enter a demo amount in USD to review the simulated balance change.</p>
         <form class="transaction-form" id="transaction-amount-form" novalidate>
+          <div class="transaction-field"><label for="transaction-bank">Bank or digital wallet</label><select class="transaction-select" id="transaction-bank" required><option value="">Select a bank or wallet</option><option>Access Bank</option><option>GTBank</option><option>UBA</option><option>Zenith Bank</option><option>First Bank</option><option>Fidelity Bank</option><option>FCMB</option><option>Stanbic IBTC</option><option>Sterling Bank</option><option>Wema Bank</option><option>Union Bank</option><option>Ecobank</option><option>Polaris Bank</option><option>Keystone Bank</option><option>Opay</option><option>PalmPay</option><option>Moniepoint</option><option>Jaiz Bank</option></select></div>
+          <div class="transaction-fields-grid">
+            <div class="transaction-field"><label for="transaction-account-name">Account name</label><input class="transaction-text-input" id="transaction-account-name" type="text" maxlength="60" autocomplete="off" placeholder="Demo account name" required></div>
+            <div class="transaction-field"><label for="transaction-account-number">Account number</label><input class="transaction-text-input" id="transaction-account-number" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" autocomplete="off" placeholder="10-digit demo number" required></div>
+          </div>
+          <p class="transaction-field-hint">Use fictional demo details only. These fields stay in this page and are cleared when you close the form.</p>
           <label for="transaction-amount">Amount in USD</label>
           <div class="transaction-amount-wrap" id="transaction-amount-wrap"><span class="transaction-currency">$</span><input class="transaction-amount" id="transaction-amount" name="amount" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" placeholder="0.00" autocomplete="off" required></div>
           <p class="transaction-form-error" id="transaction-error" role="alert"></p>
@@ -559,7 +572,7 @@
       </div>
       <div id="transaction-confirm-step" hidden>
         <p class="transaction-dialog-copy">Review the simulated change. Your balance will update only after you confirm.</p>
-        <div class="transaction-summary"><div class="transaction-summary-label" id="transaction-summary-label">DEMO DEPOSIT</div><div class="transaction-summary-value" id="transaction-summary-amount">+$0.00</div><div class="transaction-balance"><span>New simulated balance</span><strong id="transaction-new-balance">$24,680.50 USD</strong></div></div>
+        <div class="transaction-summary"><div class="transaction-summary-label" id="transaction-summary-label">DEMO DEPOSIT</div><div class="transaction-summary-value" id="transaction-summary-amount">+$0.00</div><div class="transaction-summary-line"><span>Bank / wallet</span><strong id="transaction-summary-bank">—</strong></div><div class="transaction-summary-line"><span>Account name</span><strong id="transaction-summary-account-name">—</strong></div><div class="transaction-summary-line"><span>Account number</span><strong id="transaction-summary-account-number">—</strong></div><div class="transaction-balance"><span>New simulated balance</span><strong id="transaction-new-balance">$24,680.50 USD</strong></div></div>
         <div class="transaction-actions"><button class="transaction-button" type="button" id="transaction-back">Back</button><button class="transaction-button primary" type="button" id="transaction-confirm">Confirm simulated transaction</button></div>
       </div>
       <div id="transaction-success-step" hidden>
@@ -586,6 +599,9 @@
       let transactionOpener = null;
       const transactionModal = document.getElementById('transaction-modal');
       const transactionAmount = document.getElementById('transaction-amount');
+      const transactionBank = document.getElementById('transaction-bank');
+      const transactionAccountName = document.getElementById('transaction-account-name');
+      const transactionAccountNumber = document.getElementById('transaction-account-number');
       const money = value => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
 
       function evaluateDemoTransaction(type, amount, balance) {
@@ -596,6 +612,13 @@
         const balanceCents = Math.round(balance * 100);
         if (type === 'withdraw' && cents > balanceCents) return { valid: false, error: 'The amount exceeds the simulated demo balance.' };
         return { valid: true, amount: cents / 100, balance: (balanceCents + (type === 'deposit' ? cents : -cents)) / 100 };
+      }
+
+      function validateDemoAccountDetails(bank, accountName, accountNumber) {
+        if (!bank) return { valid: false, field: 'bank', error: 'Select a demo bank or digital wallet.' };
+        if (accountName.trim().length < 2) return { valid: false, field: 'name', error: 'Enter a demo account name with at least 2 characters.' };
+        if (!/^\d{10}$/.test(accountNumber.trim())) return { valid: false, field: 'number', error: 'Enter a 10-digit fictional demo account number.' };
+        return { valid: true, error: '' };
       }
 
       function renderDemoBalance() {
@@ -610,6 +633,7 @@
         document.getElementById('transaction-amount-form').reset();
         document.getElementById('transaction-error').textContent = '';
         document.getElementById('transaction-amount-wrap').classList.remove('invalid');
+        [transactionBank, transactionAccountName, transactionAccountNumber].forEach(field => field.classList.remove('invalid'));
         document.getElementById('transaction-amount-step').hidden = false;
         document.getElementById('transaction-confirm-step').hidden = true;
         document.getElementById('transaction-success-step').hidden = true;
@@ -638,13 +662,27 @@
       document.addEventListener('keydown', event => { if (event.key === 'Escape' && !transactionModal.hidden) closeTransaction(); });
       document.getElementById('transaction-amount-form').addEventListener('submit', event => {
         event.preventDefault();
+        const accountName = transactionAccountName.value.trim();
+        const accountNumber = transactionAccountNumber.value.trim();
+        const accountValidation = validateDemoAccountDetails(transactionBank.value, accountName, accountNumber);
+        transactionBank.classList.toggle('invalid', accountValidation.field === 'bank');
+        transactionAccountName.classList.toggle('invalid', accountValidation.field === 'name');
+        transactionAccountNumber.classList.toggle('invalid', accountValidation.field === 'number');
+        if (!accountValidation.valid) {
+          document.getElementById('transaction-error').textContent = accountValidation.error;
+          ({ bank: transactionBank, name: transactionAccountName, number: transactionAccountNumber })[accountValidation.field].focus();
+          return;
+        }
         const result = evaluateDemoTransaction(pendingDemoTransaction?.type, Number(transactionAmount.value), demoBalance);
         document.getElementById('transaction-error').textContent = result.valid ? '' : result.error;
         document.getElementById('transaction-amount-wrap').classList.toggle('invalid', !result.valid);
         if (!result.valid) { transactionAmount.focus(); return; }
-        pendingDemoTransaction = { ...pendingDemoTransaction, amount: result.amount, nextBalance: result.balance };
+        pendingDemoTransaction = { ...pendingDemoTransaction, amount: result.amount, nextBalance: result.balance, bank: transactionBank.value, accountName, accountNumber };
         document.getElementById('transaction-summary-label').textContent = `DEMO ${pendingDemoTransaction.type.toUpperCase()}`;
         document.getElementById('transaction-summary-amount').textContent = `${pendingDemoTransaction.type === 'deposit' ? '+' : '−'}${money(result.amount)}`;
+        document.getElementById('transaction-summary-bank').textContent = pendingDemoTransaction.bank;
+        document.getElementById('transaction-summary-account-name').textContent = pendingDemoTransaction.accountName;
+        document.getElementById('transaction-summary-account-number').textContent = `••••••${pendingDemoTransaction.accountNumber.slice(-4)}`;
         document.getElementById('transaction-new-balance').textContent = `${money(result.balance)} USD`;
         document.getElementById('transaction-amount-step').hidden = true;
         document.getElementById('transaction-confirm-step').hidden = false;
@@ -681,7 +719,7 @@
         tag.textContent = 'SIMULATED';
         const sub = document.createElement('div');
         sub.className = 'transaction-sub';
-        sub.textContent = 'SIMULATED DEMO TRANSACTION · no payment sent';
+        sub.textContent = `${pendingDemoTransaction.bank} · ••••••${pendingDemoTransaction.accountNumber.slice(-4)} · SIMULATED ONLY`;
         textWrap.append(tag, sub);
         titleWrap.append(icon, textWrap);
         description.append(titleWrap);
