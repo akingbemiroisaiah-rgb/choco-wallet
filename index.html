@@ -319,8 +319,8 @@
             <p class="auth-lead">Sign in to continue to your CHOCO demo dashboard.</p>
             <div class="auth-demo-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><strong>Demo prototype.</strong> Use fictional details only. Passwords are not checked against an account, sent, or saved.</span></div>
             <form class="auth-form" id="login-form" novalidate>
-              <div class="auth-field" id="login-email-field"><label for="login-email">Email address</label><input class="auth-input" id="login-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required><span class="field-error" id="login-email-error" aria-live="polite"></span></div>
-              <div class="auth-field" id="login-password-field"><label for="login-password">Password</label><div class="auth-input-wrap"><input class="auth-input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter any 8+ characters" required></div><span class="field-error" id="login-password-error" aria-live="polite"></span></div>
+              <div class="auth-field" id="login-email-field"><label for="login-email">Email address</label><input class="auth-input" id="login-email" name="demoEmail" type="email" inputmode="email" autocomplete="off" placeholder="you@example.com" required><span class="field-error" id="login-email-error" aria-live="polite"></span></div>
+              <div class="auth-field" id="login-password-field"><label for="login-password">Password</label><div class="auth-input-wrap"><input class="auth-input" id="login-password" name="demoPassphrase" type="password" autocomplete="off" placeholder="Enter any 8+ characters" required></div><span class="field-error" id="login-password-error" aria-live="polite"></span></div>
               <div class="auth-row"><span class="password-hint">Demo checks format only</span><button class="auth-link" type="button" data-auth-view="forgot">Forgot password?</button></div>
               <p class="auth-error" id="login-error" role="alert"></p>
               <p class="auth-success" id="login-success" role="status" aria-live="polite"></p>
@@ -335,10 +335,10 @@
             <p class="auth-lead">A quick, private walkthrough of the CHOCO dashboard.</p>
             <div class="auth-demo-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><strong>Use fictional details only.</strong> Nothing is sent to a server. Your demo name and email remain in memory until you leave or refresh this page.</span></div>
             <form class="auth-form" id="register-form" novalidate>
-              <div class="auth-field" id="register-name-field"><label for="register-name">Full name</label><input class="auth-input" id="register-name" name="name" type="text" autocomplete="name" placeholder="Alex Example" required><span class="field-error" id="register-name-error" aria-live="polite"></span></div>
-              <div class="auth-field" id="register-email-field"><label for="register-email">Email address</label><input class="auth-input" id="register-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="alex@example.com" required><span class="field-error" id="register-email-error" aria-live="polite"></span></div>
-              <div class="auth-field" id="register-password-field"><label for="register-password">Create password</label><input class="auth-input" id="register-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required><span class="password-hint">Format check only. Do not reuse a real password.</span><span class="field-error" id="register-password-error" aria-live="polite"></span></div>
-              <div class="auth-field" id="register-confirm-field"><label for="register-confirm">Confirm password</label><input class="auth-input" id="register-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Type it again" required><span class="field-error" id="register-confirm-error" aria-live="polite"></span></div>
+              <div class="auth-field" id="register-name-field"><label for="register-name">Full name</label><input class="auth-input" id="register-name" name="demoName" type="text" autocomplete="off" placeholder="Alex Example" required><span class="field-error" id="register-name-error" aria-live="polite"></span></div>
+              <div class="auth-field" id="register-email-field"><label for="register-email">Email address</label><input class="auth-input" id="register-email" name="demoEmail" type="email" inputmode="email" autocomplete="off" placeholder="alex@example.com" required><span class="field-error" id="register-email-error" aria-live="polite"></span></div>
+              <div class="auth-field" id="register-password-field"><label for="register-password">Create password</label><input class="auth-input" id="register-password" name="demoPassphrase" type="password" autocomplete="off" placeholder="At least 8 characters" required><span class="password-hint">Format check only. Do not reuse a real password.</span><span class="field-error" id="register-password-error" aria-live="polite"></span></div>
+              <div class="auth-field" id="register-confirm-field"><label for="register-confirm">Confirm password</label><input class="auth-input" id="register-confirm" name="demoPassphraseConfirmation" type="password" autocomplete="off" placeholder="Type it again" required><span class="field-error" id="register-confirm-error" aria-live="polite"></span></div>
               <p class="auth-error" id="register-error" role="alert"></p>
               <button class="auth-primary" type="submit">Create demo profile <span aria-hidden="true">→</span></button>
             </form>
@@ -351,7 +351,7 @@
             <p class="auth-lead">Enter the email used for your demo profile.</p>
             <div class="auth-demo-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>This screen is a design preview. Password reset email is not available in demo mode.</span></div>
             <form class="auth-form" id="forgot-form" novalidate>
-              <div class="auth-field" id="forgot-email-field"><label for="forgot-email">Email address</label><input class="auth-input" id="forgot-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required><span class="field-error" id="forgot-email-error" aria-live="polite"></span></div>
+              <div class="auth-field" id="forgot-email-field"><label for="forgot-email">Email address</label><input class="auth-input" id="forgot-email" name="demoEmail" type="email" inputmode="email" autocomplete="off" placeholder="you@example.com" required><span class="field-error" id="forgot-email-error" aria-live="polite"></span></div>
               <p class="auth-error" id="forgot-error" role="alert"></p>
               <p class="auth-success" id="forgot-success" role="status" aria-live="polite"></p>
               <button class="auth-primary" type="submit">Continue</button>
@@ -493,7 +493,6 @@
       const toast = document.querySelector('.toast');
       let toastTimer;
       let registeredDemoProfile = null;
-      let activeDemoProfile = null;
 
       const emailLooksValid = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
       const setFieldError = (fieldId, errorId, message) => {
@@ -544,9 +543,8 @@
         const name = registeredEmail === email.toLowerCase()
           ? registeredDemoProfile.name
           : email.split('@')[0].replace(/[._+-]+/g, ' ').replace(/\d+/g, '').trim().replace(/\b\w/g, char => char.toUpperCase()) || 'Demo User';
-        activeDemoProfile = { name, email };
         form.reset();
-        showDashboard(activeDemoProfile);
+        showDashboard({ name, email });
       });
 
       document.getElementById('register-form').addEventListener('submit', event => {
@@ -603,11 +601,15 @@
       }
 
       document.getElementById('logout-button').addEventListener('click', () => {
-        activeDemoProfile = null;
         registeredDemoProfile = null;
         document.getElementById('login-form').reset();
         document.getElementById('register-form').reset();
         document.getElementById('forgot-form').reset();
+        document.getElementById('welcome-title').textContent = 'Your demo dashboard';
+        document.getElementById('header-avatar').textContent = 'CD';
+        document.getElementById('profile-avatar').textContent = 'CD';
+        document.getElementById('profile-name').textContent = 'No active profile';
+        document.getElementById('profile-email').textContent = 'Demo session ended';
         showAuthView('login');
       });
 
