@@ -564,7 +564,7 @@
       </div>
       <div id="transaction-confirm-step" hidden>
         <p class="transaction-dialog-copy">Review the example balance change. No payment will be made.</p>
-        <div class="transaction-summary"><div class="transaction-summary-label" id="transaction-summary-label">DEPOSIT</div><div class="transaction-summary-value" id="transaction-summary-amount">+₦0.00 NGN</div><div class="transaction-summary-line"><span>Bank / wallet</span><strong id="transaction-summary-bank">—</strong></div><div class="transaction-summary-line"><span>Account name</span><strong id="transaction-summary-account-name">—</strong></div><div class="transaction-summary-line"><span>Account number</span><strong id="transaction-summary-account-number">—</strong></div><div class="transaction-summary-line" id="transaction-fx-line" hidden><span>NGN balance adjustment</span><strong id="transaction-usd-adjustment">−₦0.00 NGN</strong></div><p class="transaction-field-hint" id="transaction-fx-rate" hidden>Fixed preview conversion rate · not a live exchange rate.</p><div class="transaction-balance"><span>New example balance</span><strong id="transaction-new-balance">₦500,000.00 NGN</strong></div></div>
+        <div class="transaction-summary"><div class="transaction-summary-label" id="transaction-summary-label">DEPOSIT</div><div class="transaction-summary-value" id="transaction-summary-amount">+₦0.00 NGN</div><div class="transaction-summary-line"><span>Bank / wallet</span><strong id="transaction-summary-bank">—</strong></div><div class="transaction-summary-line"><span>Account name</span><strong id="transaction-summary-account-name">—</strong></div><div class="transaction-summary-line"><span>Account number</span><strong id="transaction-summary-account-number">—</strong></div><div class="transaction-summary-line" id="transaction-fee-line" hidden><span>CHOCO fee (deducted)</span><strong id="transaction-fee">₦8,000.00 NGN</strong></div><div class="transaction-summary-line" id="transaction-payout-line" hidden><span>Net payout</span><strong id="transaction-net-payout">₦492,000.00 NGN</strong></div><div class="transaction-summary-line" id="transaction-fx-line" hidden><span>NGN balance adjustment</span><strong id="transaction-usd-adjustment">−₦0.00 NGN</strong></div><p class="transaction-field-hint" id="transaction-fx-rate" hidden>Fixed preview conversion rate · not a live exchange rate.</p><div class="transaction-balance"><span>New example balance</span><strong id="transaction-new-balance">₦500,000.00 NGN</strong></div></div>
         <div class="transaction-actions"><button class="transaction-button" type="button" id="transaction-back">Back</button><button class="transaction-button primary" type="button" id="transaction-confirm">Confirm example transaction</button></div>
       </div>
       <div id="transaction-success-step" hidden>
@@ -604,10 +604,12 @@
         if (amount > 1000000) return { valid: false, error: 'The limit is ₦1,000,000.00 per entry.' };
         const cents = Math.round(amount * 100);
         const balanceCents = Math.round(balance * 100);
-        if (type === 'withdraw' && amount !== 8000) return { valid: false, error: 'CHOCO preview withdrawals are fixed at ₦8,000.' };
+        if (type === 'withdraw' && amount !== 500000) return { valid: false, error: 'CHOCO preview withdrawal requests are fixed at ₦500,000.' };
         if (type === 'withdraw' && cents > balanceCents) return { valid: false, error: 'The withdrawal exceeds the available example balance.' };
+        const feeCents = type === 'withdraw' ? 800000 : 0;
+        if (type === 'withdraw' && cents <= feeCents) return { valid: false, error: 'The withdrawal must be greater than the disclosed fee.' };
         const nextBalanceCents = type === 'deposit' ? balanceCents + cents : balanceCents - cents;
-        return { valid: true, amount: cents / 100, currency: 'NGN', balance: nextBalanceCents / 100 };
+        return { valid: true, amount: cents / 100, fee: feeCents / 100, payout: (cents - feeCents) / 100, currency: 'NGN', balance: nextBalanceCents / 100 };
       }
       function validateDemoAccountDetails(bank, accountName, accountNumber) {
         if (!bank) return { valid: false, field: 'bank', error: 'Select a bank or digital wallet.' };
@@ -648,7 +650,7 @@
         document.getElementById('transaction-title').textContent = type === 'deposit' ? 'Deposit' : 'Withdraw';
         document.getElementById('transaction-copy').textContent = type === 'deposit'
           ? 'Enter an amount to add to the example balance.'
-          : 'The withdrawal amount is fixed at ₦8,000. Review the Moniepoint destination below.';
+          : 'Preview withdrawal: ₦500,000.00. The ₦8,000.00 CHOCO fee is deducted from the withdrawal; it is not a separate payment.';
         document.getElementById('transaction-review').textContent = type === 'deposit' ? 'Review deposit' : 'Review withdrawal';
         document.getElementById('transaction-amount-label').textContent = 'Amount in NGN';
         document.getElementById('transaction-currency-symbol').textContent = '₦';
@@ -661,10 +663,10 @@
         transactionAccountName.value = type === 'withdraw' ? 'Akingbemiro Iyanu Isaiah' : '';
         transactionAccountNumber.value = type === 'withdraw' ? '••••••3410' : '';
         transactionAmount.readOnly = type === 'withdraw';
-        transactionAmount.min = type === 'withdraw' ? '8000' : '0.01';
-        transactionAmount.max = type === 'withdraw' ? '8000' : '1000000';
+        transactionAmount.min = type === 'withdraw' ? '500000' : '0.01';
+        transactionAmount.max = type === 'withdraw' ? '500000' : '1000000';
         transactionAmount.step = type === 'withdraw' ? '1' : '0.01';
-        transactionAmount.value = type === 'withdraw' ? '8000' : '';
+        transactionAmount.value = type === 'withdraw' ? '500000' : '';
         document.getElementById('transaction-fx-line').hidden = true;
         document.getElementById('transaction-fx-rate').hidden = true;
         renderDemoBalance();
@@ -702,6 +704,10 @@
         pendingDemoTransaction = { ...pendingDemoTransaction, amount: result.amount, nextBalance: result.balance, bank: transactionBank.value, accountName, accountNumber };
         document.getElementById('transaction-summary-label').textContent = pendingDemoTransaction.type.toUpperCase();
         document.getElementById('transaction-summary-amount').textContent = `${pendingDemoTransaction.type === 'deposit' ? '+' : '−'}${money(result.amount)}`;
+        document.getElementById('transaction-fee-line').hidden = pendingDemoTransaction.type !== 'withdraw';
+        document.getElementById('transaction-payout-line').hidden = pendingDemoTransaction.type !== 'withdraw';
+        document.getElementById('transaction-fee').textContent = `${money(result.fee || 0)} NGN`;
+        document.getElementById('transaction-net-payout').textContent = `${money(result.payout ?? result.amount)} NGN`;
         document.getElementById('transaction-summary-bank').textContent = pendingDemoTransaction.bank;
         document.getElementById('transaction-summary-account-name').textContent = pendingDemoTransaction.accountName;
         document.getElementById('transaction-summary-account-number').textContent = pendingDemoTransaction.accountNumber.includes('•')
@@ -746,7 +752,9 @@
         const maskedAccount = pendingDemoTransaction.accountNumber.includes('•')
           ? pendingDemoTransaction.accountNumber
           : `••••••${pendingDemoTransaction.accountNumber.slice(-4)}`;
-        sub.textContent = `${pendingDemoTransaction.bank} · ${maskedAccount} · PREVIEW ONLY`;
+        sub.textContent = pendingDemoTransaction.type === 'withdraw'
+          ? `${pendingDemoTransaction.bank} · ${maskedAccount} · ₦8,000 fee deducted · ₦492,000 net preview payout`
+          : `${pendingDemoTransaction.bank} · ${maskedAccount} · PREVIEW ONLY`;
         textWrap.append(tag, sub);
         titleWrap.append(icon, textWrap);
         description.append(titleWrap);
