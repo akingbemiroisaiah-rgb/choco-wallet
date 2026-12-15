@@ -74,6 +74,16 @@
     .balance-bottom .rise { color: #b6f2d0; font-size: 12px; font-weight: 800; }
     .balance-bottom .locked { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; color: white; font-size: 10px; }
     .balance-bottom svg { width: 14px; height: 14px; }
+    .balance-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .balance-action { display: flex; min-height: 54px; align-items: center; justify-content: center; gap: 9px; border: 1px solid #d5e2ff; border-radius: 12px; background: #fff; color: var(--blue); font-size: 12px; font-weight: 850; letter-spacing: .45px; box-shadow: 0 4px 12px rgb(16 24 40 / 5%); transition: transform .15s, box-shadow .15s, background .15s; }
+    .balance-action:hover { transform: translateY(-1px); box-shadow: 0 7px 18px rgb(16 24 40 / 10%); background: #f8faff; }
+    .balance-action:focus-visible { outline: 3px solid #b2ccff; outline-offset: 2px; }
+    .balance-action.primary { border-color: var(--blue); background: var(--blue); color: #fff; box-shadow: 0 5px 14px rgb(21 94 239 / 22%); }
+    .balance-action.primary:hover { background: var(--blue-dark); }
+    .balance-action svg { width: 19px; height: 19px; }
+    .balance-action-note { grid-column: 1 / -1; margin: -4px 0 0; color: var(--quiet); font-size: 9px; text-align: center; }
+    .transaction-notice { margin: 8px 0 0; color: var(--muted); font-size: 9px; line-height: 1.45; text-align: center; }
+    .transaction-notice strong { color: #175cd3; font-size: 8px; letter-spacing: .45px; }
     .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
     .metric-card { min-height: 132px; padding: 17px 18px; }
     .metric-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; font-weight: 650; }
@@ -122,6 +132,46 @@
     .amount { font-weight: 750; white-space: nowrap; }
     .amount.positive { color: var(--green); }
     .amount.neutral { color: #344054; }
+    .amount.demo-withdrawal { color: #b42318; }
+    .transaction-type-tag { display: inline-block; margin-left: 6px; padding: 2px 5px; border-radius: 20px; background: #eff8ff; color: #175cd3; font-size: 7px; font-weight: 850; letter-spacing: .35px; vertical-align: 1px; }
+    .transaction-modal { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 18px; background: rgb(16 24 40 / 54%); backdrop-filter: blur(4px); }
+    .transaction-dialog { width: min(100%, 450px); max-height: min(90svh, 690px); overflow-y: auto; padding: 24px; border: 1px solid #e6eaf1; border-radius: 20px; background: #fff; box-shadow: 0 24px 70px rgb(16 24 40 / 24%); }
+    .transaction-dialog-head { display: flex; align-items: flex-start; gap: 14px; }
+    .transaction-dialog-title { flex: 1; margin: 1px 0 0; color: var(--ink); font-size: 21px; font-weight: 760; letter-spacing: -.45px; }
+    .transaction-close { display: grid; width: 34px; height: 34px; flex: none; place-items: center; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: #667085; }
+    .transaction-close:hover { background: #f6f8fc; color: var(--ink); }
+    .transaction-close svg { width: 17px; height: 17px; }
+    .sim-transaction-notice { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 18px; padding: 11px 12px; border: 1px solid #b2ddff; border-radius: 10px; background: #eff8ff; color: #175cd3; font-size: 10px; font-weight: 650; line-height: 1.5; }
+    .sim-transaction-notice svg { width: 17px; height: 17px; flex: none; }
+    .transaction-dialog-copy { margin: 7px 0 18px; color: var(--muted); font-size: 11px; line-height: 1.55; }
+    .transaction-form { display: grid; gap: 10px; }
+    .transaction-form label { color: #344054; font-size: 10px; font-weight: 750; }
+    .transaction-amount-wrap { display: flex; height: 51px; align-items: center; gap: 9px; padding: 0 13px; border: 1px solid #d0d5dd; border-radius: 10px; background: #fff; transition: border-color .15s, box-shadow .15s; }
+    .transaction-amount-wrap:focus-within { border-color: #84adff; box-shadow: 0 0 0 3px rgb(21 94 239 / 12%); }
+    .transaction-amount-wrap.invalid { border-color: #f04438; }
+    .transaction-currency { color: var(--muted); font-size: 15px; font-weight: 750; }
+    .transaction-amount { width: 100%; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 19px; font-weight: 750; }
+    .transaction-amount::placeholder { color: #a0a8b5; font-size: 15px; font-weight: 500; }
+    .transaction-balance { display: flex; justify-content: space-between; gap: 10px; margin: 3px 0 4px; padding: 10px 0; border-bottom: 1px solid #eaecf0; color: var(--muted); font-size: 10px; }
+    .transaction-balance strong { color: var(--ink); font-size: 11px; }
+    .transaction-form-error { min-height: 0; margin: 0; color: #b42318; font-size: 10px; line-height: 1.4; }
+    .transaction-form-error:empty { display: none; }
+    .transaction-actions { display: grid; grid-template-columns: 1fr 1.3fr; gap: 9px; margin-top: 4px; }
+    .transaction-button { min-height: 43px; padding: 0 12px; border: 1px solid #d0d5dd; border-radius: 9px; background: #fff; color: #475467; font-size: 10px; font-weight: 750; }
+    .transaction-button:hover { background: #f8faff; }
+    .transaction-button.primary { border-color: var(--blue); background: var(--blue); color: #fff; }
+    .transaction-button.primary:hover { background: var(--blue-dark); }
+    .transaction-button:focus-visible { outline: 3px solid #b2ccff; outline-offset: 2px; }
+    .transaction-summary { margin: 17px 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #f9fafb; }
+    .transaction-summary-label { color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .55px; }
+    .transaction-summary-value { margin-top: 6px; color: var(--ink); font-size: 27px; font-weight: 800; letter-spacing: -.5px; }
+    .transaction-summary-line { display: flex; justify-content: space-between; gap: 10px; margin-top: 10px; color: var(--muted); font-size: 10px; }
+    .transaction-summary-line strong { color: var(--text); text-align: right; }
+    .transaction-success { padding: 13px 0 3px; text-align: center; }
+    .transaction-success-icon { display: grid; width: 54px; height: 54px; margin: 0 auto 13px; place-items: center; border-radius: 50%; background: #ecfdf3; color: #039855; }
+    .transaction-success-icon svg { width: 26px; height: 26px; }
+    .transaction-success h3 { margin: 0; color: var(--ink); font-size: 20px; }
+    .transaction-success p { margin: 8px 0 16px; color: var(--muted); font-size: 11px; line-height: 1.55; }
     .profile-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; }
     .profile-card, .account-card { padding: 19px 20px; }
     .profile-person { display: flex; align-items: center; gap: 13px; margin-top: 17px; }
@@ -178,6 +228,9 @@
       .balance-value { font-size: 35px; }
       .balance-bottom { font-size: 9px; }
       .balance-bottom .locked { font-size: 9px; }
+      .balance-actions { gap: 9px; margin-top: 12px; }
+      .balance-action { min-height: 50px; border-radius: 10px; font-size: 11px; }
+      .balance-action-note { font-size: 8px; }
       .metric-grid { grid-template-columns: 1fr; gap: 9px; margin-top: 13px; }
       .metric-card { display: grid; min-height: 0; grid-template-columns: 1fr auto; grid-template-rows: auto auto; padding: 13px 14px; }
       .metric-head { display: contents; }
@@ -204,6 +257,10 @@
       .amount { font-size: 10px; }
       .profile-section { grid-template-columns: 1fr; gap: 13px; margin-top: 13px; }
       .profile-card, .account-card { padding: 16px; }
+      .transaction-modal { align-items: end; padding: 0; }
+      .transaction-dialog { width: 100%; max-height: min(92svh, 720px); padding: 21px 18px max(20px, env(safe-area-inset-bottom)); border-radius: 20px 20px 0 0; }
+      .transaction-dialog-title { font-size: 19px; }
+      .transaction-actions { grid-template-columns: 1fr 1fr; }
       .mobile-nav { position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px max(7px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgb(255 255 255 / 97%); box-shadow: 0 -4px 15px rgb(16 24 40 / 4%); backdrop-filter: blur(14px); }
       .mobile-nav a { display: grid; min-height: 49px; align-content: center; justify-items: center; gap: 3px; border-radius: 10px; color: var(--muted); font-size: 8px; font-weight: 650; }
       .mobile-nav a svg { width: 18px; height: 18px; }
@@ -395,15 +452,20 @@
       </header>
 
       <main>
-        <div class="demo-banner" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><strong>SIMULATED DEMO DATA</strong> — All balances, returns and transactions are examples in USD. This dashboard is read-only; no real deposits or withdrawals are available.</span></div>
+        <div class="demo-banner" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><strong>SIMULATED DEMO DATA</strong> — All financial figures are examples in USD. Deposit and withdrawal controls only change this page’s temporary simulated balance. No real money moves.</span></div>
 
         <section id="overview" aria-labelledby="welcome-title">
           <div class="welcome"><div><h1 id="welcome-title">Good morning, Jordan <span aria-hidden="true">👋</span></h1><p>Here’s your simulated savings snapshot.</p></div><div class="period"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16"/></svg>Demo period · 2025</div></div>
           <article class="balance-card" aria-label="Simulated total demo balance">
             <div class="balance-top"><span class="balance-label">TOTAL DEMO BALANCE</span><span class="sim-pill">SIMULATED</span></div>
-            <div class="balance-value">$24,680.50</div><div class="balance-sub">USD · example account balance</div>
-            <div class="balance-bottom"><span aria-hidden="true">↗</span><span class="rise">+$1,240.00</span><span>this month · simulated</span><span class="locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Read-only demo</span></div>
+            <div class="balance-value" id="demo-balance" aria-live="polite">$24,680.50</div><div class="balance-sub">USD · simulated demo balance</div>
+            <div class="balance-bottom"><span aria-hidden="true">↗</span><span class="rise">+$1,240.00</span><span>this month · simulated</span><span class="locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Demo only · no real money</span></div>
           </article>
+          <div class="balance-actions" aria-label="Simulated demo balance actions">
+            <button class="balance-action deposit-action" type="button" data-open-transaction="deposit">DEPOSIT</button>
+            <button class="balance-action withdraw-action" type="button" data-open-transaction="withdraw">WITHDRAW</button>
+          </div>
+          <p class="transaction-notice"><strong>SIMULATED DEMO TRANSACTION</strong> · Temporary page-only balance; no payment is sent.</p>
           <div class="metric-grid" aria-label="Simulated account summary">
             <article class="card metric-card"><div class="metric-head"><span>Savings balance · USD demo</span><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 8.5h-2.1a3 3 0 0 0 0 6H19"/><path d="M5 6.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/></svg></span></div><div class="metric-value">$15,250.00</div><div class="metric-change">+$500 this month · simulated</div></article>
             <article class="card metric-card"><div class="metric-head"><span>Investments · USD demo</span><span class="metric-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span></div><div class="metric-value">$9,430.50</div><div class="metric-change">+4.8% simulated return</div></article>
@@ -441,7 +503,7 @@
           <div class="section-head"><h2 id="activity-title">Recent activity</h2><span class="section-tag">SIMULATED TRANSACTIONS</span></div>
           <table class="transaction-table">
             <thead><tr><th>DESCRIPTION</th><th>DATE</th><th>AMOUNT (USD)</th></tr></thead>
-            <tbody>
+            <tbody id="activity-rows" aria-live="polite">
               <tr><td><div class="transaction-title"><span class="transaction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 8.5h-2.1a3 3 0 0 0 0 6H19"/><path d="M5 6.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/></svg></span><span>Monthly savings contribution<div class="transaction-sub">Savings goal · Rainy day fund</div></span></div></td><td>Dec 12, 2025</td><td class="amount positive">+$250.00</td></tr>
               <tr><td><div class="transaction-title"><span class="transaction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span><span>Simulated portfolio growth<div class="transaction-sub">Investment account · Demo return</div></span></div></td><td>Dec 10, 2025</td><td class="amount positive">+$86.40</td></tr>
               <tr><td><div class="transaction-title"><span class="transaction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8m-4-3v3M7 9h.01M11 9h.01"/></svg></span><span>Laptop goal allocation<div class="transaction-sub">Savings goal · New laptop</div></span></div></td><td>Dec 08, 2025</td><td class="amount neutral">−$75.00</td></tr>
@@ -462,9 +524,9 @@
           <article class="card account-card">
             <div class="section-head"><h2>Account information</h2><span class="section-tag">SIMULATED</span></div>
             <div class="account-list">
-              <div class="account-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Account balance<strong>$24,680.50 USD</strong></div>
-              <div class="account-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Account status<strong>Demo · Read-only</strong></div>
-              <div class="account-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Money movement<strong>Unavailable in demo</strong></div>
+              <div class="account-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Account balance<strong id="profile-demo-balance">$24,680.50 USD</strong></div>
+              <div class="account-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Account status<strong>Demo · Simulated</strong></div>
+              <div class="account-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Money movement<strong>Simulated on this page only</strong></div>
             </div>
           </article>
         </section>
@@ -481,6 +543,31 @@
     <a href="#activity" data-section="activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h8l4 4V20a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M14.5 3.8v4h4M8.5 12h7M8.5 16h7"/></svg><span>Activity</span></a>
     <a href="#profile" data-section="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Profile</span></a>
   </nav>
+  <div class="transaction-modal" id="transaction-modal" hidden>
+    <section class="transaction-dialog" role="dialog" aria-modal="true" aria-labelledby="transaction-title">
+      <div class="transaction-dialog-head"><h2 class="transaction-dialog-title" id="transaction-title">Demo deposit</h2><button class="transaction-close" type="button" data-close-transaction aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+      <div class="sim-transaction-notice"><strong>SIMULATED DEMO TRANSACTION</strong> — This only updates this page’s temporary demo balance. No payment is sent and no real money moves.</div>
+      <div id="transaction-amount-step">
+        <p class="transaction-dialog-copy" id="transaction-copy">Enter a demo amount in USD to review the simulated balance change.</p>
+        <form class="transaction-form" id="transaction-amount-form" novalidate>
+          <label for="transaction-amount">Amount in USD</label>
+          <div class="transaction-amount-wrap" id="transaction-amount-wrap"><span class="transaction-currency">$</span><input class="transaction-amount" id="transaction-amount" name="amount" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" placeholder="0.00" autocomplete="off" required></div>
+          <p class="transaction-form-error" id="transaction-error" role="alert"></p>
+          <div class="transaction-balance"><span>Current simulated balance</span><strong id="transaction-current-balance">$24,680.50 USD</strong></div>
+          <div class="transaction-actions"><button class="transaction-button" type="button" data-close-transaction>Cancel</button><button class="transaction-button primary" type="submit" id="transaction-review">Review demo transaction</button></div>
+        </form>
+      </div>
+      <div id="transaction-confirm-step" hidden>
+        <p class="transaction-dialog-copy">Review the simulated change. Your balance will update only after you confirm.</p>
+        <div class="transaction-summary"><div class="transaction-summary-label" id="transaction-summary-label">DEMO DEPOSIT</div><div class="transaction-summary-value" id="transaction-summary-amount">+$0.00</div><div class="transaction-balance"><span>New simulated balance</span><strong id="transaction-new-balance">$24,680.50 USD</strong></div></div>
+        <div class="transaction-actions"><button class="transaction-button" type="button" id="transaction-back">Back</button><button class="transaction-button primary" type="button" id="transaction-confirm">Confirm simulated transaction</button></div>
+      </div>
+      <div id="transaction-success-step" hidden>
+        <p class="transaction-dialog-copy"><strong>Simulated transaction recorded.</strong> The demo balance and Activity list were updated on this page. No real payment occurred.</p>
+        <div class="transaction-actions"><button class="transaction-button primary" type="button" data-close-transaction>Done</button></div>
+      </div>
+    </section>
+  </div>
   <div class="toast" role="status" aria-live="polite"></div>
 
   <script>
@@ -493,6 +580,122 @@
       const toast = document.querySelector('.toast');
       let toastTimer;
       let registeredDemoProfile = null;
+      const initialDemoBalance = 24680.50;
+      let demoBalance = initialDemoBalance;
+      let pendingDemoTransaction = null;
+      let transactionOpener = null;
+      const transactionModal = document.getElementById('transaction-modal');
+      const transactionAmount = document.getElementById('transaction-amount');
+      const money = value => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
+
+      function evaluateDemoTransaction(type, amount, balance) {
+        if (type !== 'deposit' && type !== 'withdraw') return { valid: false, error: 'Choose a valid demo transaction.' };
+        if (!Number.isFinite(amount) || amount <= 0) return { valid: false, error: 'Enter an amount greater than $0.00.' };
+        if (amount > 1000000) return { valid: false, error: 'The demo limit is $1,000,000.00 per transaction.' };
+        const cents = Math.round(amount * 100);
+        const balanceCents = Math.round(balance * 100);
+        if (type === 'withdraw' && cents > balanceCents) return { valid: false, error: 'The amount exceeds the simulated demo balance.' };
+        return { valid: true, amount: cents / 100, balance: (balanceCents + (type === 'deposit' ? cents : -cents)) / 100 };
+      }
+
+      function renderDemoBalance() {
+        document.getElementById('demo-balance').textContent = money(demoBalance);
+        document.getElementById('profile-demo-balance').textContent = `${money(demoBalance)} USD`;
+        document.getElementById('transaction-current-balance').textContent = `${money(demoBalance)} USD`;
+      }
+
+      function closeTransaction() {
+        transactionModal.hidden = true;
+        pendingDemoTransaction = null;
+        document.getElementById('transaction-amount-form').reset();
+        document.getElementById('transaction-error').textContent = '';
+        document.getElementById('transaction-amount-wrap').classList.remove('invalid');
+        document.getElementById('transaction-amount-step').hidden = false;
+        document.getElementById('transaction-confirm-step').hidden = true;
+        document.getElementById('transaction-success-step').hidden = true;
+        if (transactionOpener && transactionOpener.isConnected) transactionOpener.focus();
+      }
+
+      document.querySelectorAll('[data-open-transaction]').forEach(button => button.addEventListener('click', () => {
+        const type = button.dataset.openTransaction;
+        pendingDemoTransaction = { type };
+        transactionOpener = button;
+        document.getElementById('transaction-title').textContent = type === 'deposit' ? 'Demo deposit' : 'Demo withdrawal';
+        document.getElementById('transaction-copy').textContent = type === 'deposit'
+          ? 'Enter a demo amount to add to the temporary simulated balance.'
+          : 'Enter a demo amount to subtract from the temporary simulated balance.';
+        document.getElementById('transaction-review').textContent = type === 'deposit' ? 'Review demo deposit' : 'Review demo withdrawal';
+        renderDemoBalance();
+        transactionModal.hidden = false;
+        document.getElementById('transaction-amount-step').hidden = false;
+        document.getElementById('transaction-confirm-step').hidden = true;
+        document.getElementById('transaction-success-step').hidden = true;
+        transactionAmount.focus();
+      }));
+
+      document.querySelectorAll('[data-close-transaction]').forEach(button => button.addEventListener('click', closeTransaction));
+      transactionModal.addEventListener('click', event => { if (event.target === transactionModal) closeTransaction(); });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape' && !transactionModal.hidden) closeTransaction(); });
+      document.getElementById('transaction-amount-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const result = evaluateDemoTransaction(pendingDemoTransaction?.type, Number(transactionAmount.value), demoBalance);
+        document.getElementById('transaction-error').textContent = result.valid ? '' : result.error;
+        document.getElementById('transaction-amount-wrap').classList.toggle('invalid', !result.valid);
+        if (!result.valid) { transactionAmount.focus(); return; }
+        pendingDemoTransaction = { ...pendingDemoTransaction, amount: result.amount, nextBalance: result.balance };
+        document.getElementById('transaction-summary-label').textContent = `DEMO ${pendingDemoTransaction.type.toUpperCase()}`;
+        document.getElementById('transaction-summary-amount').textContent = `${pendingDemoTransaction.type === 'deposit' ? '+' : '−'}${money(result.amount)}`;
+        document.getElementById('transaction-new-balance').textContent = `${money(result.balance)} USD`;
+        document.getElementById('transaction-amount-step').hidden = true;
+        document.getElementById('transaction-confirm-step').hidden = false;
+        document.getElementById('transaction-confirm').focus();
+      });
+      document.getElementById('transaction-back').addEventListener('click', () => {
+        document.getElementById('transaction-confirm-step').hidden = true;
+        document.getElementById('transaction-amount-step').hidden = false;
+        transactionAmount.focus();
+      });
+      document.getElementById('transaction-confirm').addEventListener('click', () => {
+        if (!pendingDemoTransaction) return;
+        const result = evaluateDemoTransaction(pendingDemoTransaction.type, pendingDemoTransaction.amount, demoBalance);
+        if (!result.valid) {
+          document.getElementById('transaction-confirm-step').hidden = true;
+          document.getElementById('transaction-amount-step').hidden = false;
+          document.getElementById('transaction-error').textContent = result.error;
+          return;
+        }
+        demoBalance = result.balance;
+        renderDemoBalance();
+        const row = document.createElement('tr');
+        row.dataset.demoTransaction = 'true';
+        const description = document.createElement('td');
+        const titleWrap = document.createElement('div');
+        titleWrap.className = 'transaction-title';
+        const icon = document.createElement('span');
+        icon.className = 'transaction-icon';
+        icon.textContent = pendingDemoTransaction.type === 'deposit' ? '＋' : '−';
+        const textWrap = document.createElement('span');
+        textWrap.append(`${pendingDemoTransaction.type === 'deposit' ? 'Demo deposit' : 'Demo withdrawal'} `);
+        const tag = document.createElement('span');
+        tag.className = 'transaction-type-tag';
+        tag.textContent = 'SIMULATED';
+        const sub = document.createElement('div');
+        sub.className = 'transaction-sub';
+        sub.textContent = 'SIMULATED DEMO TRANSACTION · no payment sent';
+        textWrap.append(tag, sub);
+        titleWrap.append(icon, textWrap);
+        description.append(titleWrap);
+        const date = document.createElement('td');
+        date.textContent = new Intl.DateTimeFormat('en-US', { month: 'short', day: '2-digit', year: 'numeric' }).format(new Date());
+        const amount = document.createElement('td');
+        amount.className = `amount ${pendingDemoTransaction.type === 'deposit' ? 'positive' : 'demo-withdrawal'}`;
+        amount.textContent = `${pendingDemoTransaction.type === 'deposit' ? '+' : '−'}${money(result.amount)}`;
+        row.append(description, date, amount);
+        document.getElementById('activity-rows').prepend(row);
+        document.getElementById('transaction-confirm-step').hidden = true;
+        document.getElementById('transaction-success-step').hidden = false;
+        document.querySelector('#transaction-success-step .transaction-button').focus();
+      });
 
       const emailLooksValid = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
       const setFieldError = (fieldId, errorId, message) => {
@@ -601,6 +804,10 @@
       }
 
       document.getElementById('logout-button').addEventListener('click', () => {
+        closeTransaction();
+        demoBalance = initialDemoBalance;
+        renderDemoBalance();
+        document.querySelectorAll('[data-demo-transaction]').forEach(row => row.remove());
         registeredDemoProfile = null;
         document.getElementById('login-form').reset();
         document.getElementById('register-form').reset();
@@ -651,7 +858,7 @@
         if (document.getElementById(id)) { setActive(id); document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
       });
 
-      // Demo UI feedback only. This page intentionally has no money movement controls.
+      // All balance actions below are local demo UI only; no network or payment calls are made.
       function showToast(message) {
         toast.textContent = message;
         toast.classList.add('show');
