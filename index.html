@@ -493,7 +493,7 @@
 
           <section id="investments" class="card panel" aria-labelledby="investments-title">
             <div class="section-head"><h2 id="investments-title">Investment performance</h2><span class="section-tag">SIMULATED · 6 MONTHS</span></div>
-            <div class="portfolio-top"><div><div class="portfolio-label">Portfolio value · demo NGN</div><div class="portfolio-value">₦9,430.50</div></div><span class="return-chip">+4.8% simulated</span></div>
+            <div class="portfolio-top"><div><div class="portfolio-label">Portfolio value · demo NGN</div><div class="portfolio-value">₦200,000.00</div></div><span class="return-chip">+4.8% simulated</span></div>
             <svg class="chart" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Illustrative simulated investment growth chart from July to December">
               <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#155eef" stop-opacity=".18"/><stop offset="1" stop-color="#155eef" stop-opacity="0"/></linearGradient></defs>
               <path class="chart-grid" d="M4 15H596M4 55H596M4 95H596M4 135H596"/>
@@ -514,7 +514,7 @@
               <tr><td><div class="transaction-title"><span class="transaction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 8.5h-2.1a3 3 0 0 0 0 6H19"/><path d="M5 6.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/></svg></span><span>Monthly savings contribution<div class="transaction-sub">Savings goal · Rainy day fund</div></span></div></td><td>Dec 12, 2025</td><td class="amount positive">+₦25,000.00</td></tr>
               <tr><td><div class="transaction-title"><span class="transaction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span><span>Simulated portfolio growth<div class="transaction-sub">Investment account · Demo return</div></span></div></td><td>Dec 10, 2025</td><td class="amount positive">+₦8,640.00</td></tr>
               <tr><td><div class="transaction-title"><span class="transaction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8m-4-3v3M7 9h.01M11 9h.01"/></svg></span><span>Laptop goal allocation<div class="transaction-sub">Savings goal · New laptop</div></span></div></td><td>Dec 08, 2025</td><td class="amount neutral">−₦7,500.00</td></tr>
-              <tr><td><div class="transaction-title"><span class="transaction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 8.5h-2.1a3 3 0 0 0 0 6H19"/><path d="M5 6.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/></svg></span><span>Monthly savings contribution<div class="transaction-sub">Savings goal · Rainy day fund</div></span></div></td><td>Dec 01, 2025</td><td class="amount positive">+₦250.00</td></tr>
+              <tr><td><div class="transaction-title"><span class="transaction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 8.5h-2.1a3 3 0 0 0 0 6H19"/><path d="M5 6.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/></svg></span><span>Monthly savings contribution<div class="transaction-sub">Savings goal · Rainy day fund</div></span></div></td><td>Dec 01, 2025</td><td class="amount positive">+₦25,000.00</td></tr>
             </tbody>
           </table>
           <div class="panel-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Example activity only · no real funds moved.</div>
@@ -566,7 +566,7 @@
           <label for="transaction-amount" id="transaction-amount-label">Amount in NGN</label>
           <div class="transaction-amount-wrap" id="transaction-amount-wrap"><span class="transaction-currency" id="transaction-currency-symbol">₦</span><input class="transaction-amount" id="transaction-amount" name="amount" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" placeholder="0.00" autocomplete="off" required></div>
           <p class="transaction-form-error" id="transaction-error" role="alert"></p>
-          <div class="transaction-balance"><span>Current simulated balance</span><strong id="transaction-current-balance">₦24,680.50 NGN</strong></div>
+          <div class="transaction-balance"><span>Current simulated balance</span><strong id="transaction-current-balance">₦500,000.00 NGN</strong></div>
           <div class="transaction-actions"><button class="transaction-button" type="button" data-close-transaction>Cancel</button><button class="transaction-button primary" type="submit" id="transaction-review">Review demo transaction</button></div>
         </form>
       </div>
@@ -619,14 +619,14 @@
       function validateDemoAccountDetails(bank, accountName, accountNumber) {
         if (!bank) return { valid: false, field: 'bank', error: 'Select a demo bank or digital wallet.' };
         if (accountName.trim().length < 2) return { valid: false, field: 'name', error: 'Enter a demo account name with at least 2 characters.' };
-        if (!/^\d{10}₦/.test(accountNumber.trim())) return { valid: false, field: 'number', error: 'Enter a 10-digit fictional demo account number.' };
+        if (!/^\d{10}$/.test(accountNumber.trim())) return { valid: false, field: 'number', error: 'Enter a 10-digit fictional demo account number.' };
         return { valid: true, error: '' };
       }
 
       function renderDemoBalance() {
         document.getElementById('demo-balance').textContent = money(demoBalance);
-        document.getElementById('profile-demo-balance').textContent = `₦{money(demoBalance)} NGN`;
-        document.getElementById('transaction-current-balance').textContent = `₦{money(demoBalance)} NGN`;
+        document.getElementById('profile-demo-balance').textContent = `${money(demoBalance)} NGN`;
+        document.getElementById('transaction-current-balance').textContent = `${money(demoBalance)} NGN`;
       }
 
       function closeTransaction() {
@@ -656,8 +656,8 @@
         document.getElementById('transaction-amount-label').textContent = 'Amount in NGN';
         document.getElementById('transaction-currency-symbol').textContent = '₦';
         transactionAmount.value = type === 'withdraw' ? '15000' : '';
-        document.getElementById('transaction-fx-line').hidden = type !== 'withdraw';
-        document.getElementById('transaction-fx-rate').hidden = type !== 'withdraw';
+        document.getElementById('transaction-fx-line').hidden = true;
+        document.getElementById('transaction-fx-rate').hidden = true;
         renderDemoBalance();
         transactionModal.hidden = false;
         document.getElementById('transaction-amount-step').hidden = false;
@@ -687,12 +687,12 @@
         document.getElementById('transaction-amount-wrap').classList.toggle('invalid', !result.valid);
         if (!result.valid) { transactionAmount.focus(); return; }
         pendingDemoTransaction = { ...pendingDemoTransaction, amount: result.amount, nextBalance: result.balance, bank: transactionBank.value, accountName, accountNumber };
-        document.getElementById('transaction-summary-label').textContent = `DEMO ₦{pendingDemoTransaction.type.toUpperCase()}`;
-        document.getElementById('transaction-summary-amount').textContent = `₦{pendingDemoTransaction.type === 'deposit' ? '+' : '−'}₦{money(result.amount)}`;
+        document.getElementById('transaction-summary-label').textContent = `DEMO ${pendingDemoTransaction.type.toUpperCase()}`;
+        document.getElementById('transaction-summary-amount').textContent = `${pendingDemoTransaction.type === 'deposit' ? '+' : '−'}${money(result.amount)}`;
         document.getElementById('transaction-summary-bank').textContent = pendingDemoTransaction.bank;
         document.getElementById('transaction-summary-account-name').textContent = pendingDemoTransaction.accountName;
-        document.getElementById('transaction-summary-account-number').textContent = `••••••₦{pendingDemoTransaction.accountNumber.slice(-4)}`;
-        document.getElementById('transaction-new-balance').textContent = `₦{money(result.balance)} NGN`;
+        document.getElementById('transaction-summary-account-number').textContent = `••••••${pendingDemoTransaction.accountNumber.slice(-4)}`;
+        document.getElementById('transaction-new-balance').textContent = `${money(result.balance)} NGN`;
         document.getElementById('transaction-amount-step').hidden = true;
         document.getElementById('transaction-confirm-step').hidden = false;
         document.getElementById('transaction-confirm').focus();
@@ -722,23 +722,23 @@
         icon.className = 'transaction-icon';
         icon.textContent = pendingDemoTransaction.type === 'deposit' ? '＋' : '−';
         const textWrap = document.createElement('span');
-        textWrap.append(`₦{pendingDemoTransaction.type === 'deposit' ? 'Demo deposit' : 'Demo withdrawal'} `);
+        textWrap.append(`${pendingDemoTransaction.type === 'deposit' ? 'Demo deposit' : 'Demo withdrawal'} `);
         const tag = document.createElement('span');
         tag.className = 'transaction-type-tag';
         tag.textContent = 'SIMULATED';
         const sub = document.createElement('div');
         sub.className = 'transaction-sub';
-        sub.textContent = `₦{pendingDemoTransaction.bank} · ••••••₦{pendingDemoTransaction.accountNumber.slice(-4)} · SIMULATED ONLY`;
+        sub.textContent = `${pendingDemoTransaction.bank} · ••••••${pendingDemoTransaction.accountNumber.slice(-4)} · SIMULATED ONLY`;
         textWrap.append(tag, sub);
         titleWrap.append(icon, textWrap);
         description.append(titleWrap);
         const date = document.createElement('td');
         date.textContent = new Intl.DateTimeFormat('en-US', { month: 'short', day: '2-digit', year: 'numeric' }).format(new Date());
         const amount = document.createElement('td');
-        amount.className = `amount ₦{pendingDemoTransaction.type === 'deposit' ? 'positive' : 'demo-withdrawal'}`;
+        amount.className = `amount ${pendingDemoTransaction.type === 'deposit' ? 'positive' : 'demo-withdrawal'}`;
         amount.textContent = pendingDemoTransaction.type === 'withdraw'
-          ? `−₦{money(result.amount)} NGN`
-          : `+₦{money(result.amount)} NGN`;
+          ? `−${money(result.amount)} NGN`
+          : `+${money(result.amount)} NGN`;
         row.append(description, date, amount);
         document.getElementById('activity-rows').prepend(row);
         document.getElementById('transaction-confirm-step').hidden = true;
@@ -746,7 +746,7 @@
         document.querySelector('#transaction-success-step .transaction-button').focus();
       });
 
-      const emailLooksValid = value => /^[^\s@]+@[^\s@]+\.[^\s@]+₦/.test(value);
+      const emailLooksValid = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
       const setFieldError = (fieldId, errorId, message) => {
         const field = document.getElementById(fieldId);
         field.classList.toggle('invalid', Boolean(message));
@@ -760,7 +760,7 @@
         dashboardApp.hidden = true;
         mobileNav.hidden = true;
         document.body.classList.remove('demo-authenticated');
-        document.querySelectorAll('.auth-view').forEach(view => { view.hidden = view.id !== `₦{viewName}-view`; });
+        document.querySelectorAll('.auth-view').forEach(view => { view.hidden = view.id !== `${viewName}-view`; });
         document.querySelectorAll('.auth-error, .auth-success').forEach(node => { node.textContent = ''; });
         document.querySelectorAll('.auth-field').forEach(field => field.classList.remove('invalid'));
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -839,11 +839,11 @@
       }
 
       function showDashboard(profile) {
-        document.getElementById('welcome-title').textContent = `Good morning, ₦{profile.name.split(/\s+/)[0]}`;
+        document.getElementById('welcome-title').textContent = `Good morning, ${profile.name.split(/\s+/)[0]}`;
         document.getElementById('header-avatar').textContent = initialsFor(profile.name);
         document.getElementById('profile-avatar').textContent = initialsFor(profile.name);
         document.getElementById('profile-name').textContent = profile.name;
-        document.getElementById('profile-email').textContent = `₦{profile.email} · fictional demo profile`;
+        document.getElementById('profile-email').textContent = `${profile.email} · fictional demo profile`;
         authShell.hidden = true;
         dashboardApp.hidden = false;
         mobileNav.hidden = false;
@@ -883,7 +883,7 @@
         if (!target) return;
         event.preventDefault();
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        history.replaceState(null, '', `#₦{link.dataset.section}`);
+        history.replaceState(null, '', `#${link.dataset.section}`);
         setActive(link.dataset.section);
       }));
 
