@@ -221,10 +221,150 @@
       .transaction-title { font-size: 8px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    [hidden] { display: none !important; }
+    body { background: #f3f6fc; }
+    .auth-shell { min-height: 100svh; display: grid; place-items: center; padding: 28px; background: radial-gradient(ellipse at 0% 0%, #e8f0ff 0, transparent 36%), #f4f7fc; }
+    .auth-card { display: grid; width: min(100%, 1030px); min-height: 650px; grid-template-columns: .92fr 1.08fr; overflow: hidden; border: 1px solid #e5eaf2; border-radius: 25px; background: #fff; box-shadow: 0 28px 80px rgb(16 24 40 / 10%); }
+    .auth-story { position: relative; display: flex; min-height: 100%; flex-direction: column; overflow: hidden; padding: 38px 36px; color: white; background: linear-gradient(145deg, #1358e7 0%, #2d73f4 58%, #5591ff 100%); }
+    .auth-story::before, .auth-story::after { position: absolute; right: -100px; bottom: -150px; width: 360px; height: 360px; border: 1px solid rgb(255 255 255 / 18%); border-radius: 50%; content: ""; }
+    .auth-story::after { right: -48px; bottom: -96px; width: 255px; height: 255px; border-color: rgb(255 255 255 / 15%); }
+    .auth-story .brand-name { color: white; }
+    .auth-story .brand-tagline { color: #dce8ff; }
+    .auth-story .leaf-mark { background: rgb(255 255 255 / 16%); color: white; }
+    .auth-story-copy { position: relative; z-index: 1; max-width: 340px; margin: auto 0; padding: 50px 0 70px; }
+    .auth-story-kicker { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid rgb(255 255 255 / 22%); border-radius: 30px; background: rgb(255 255 255 / 10%); color: #edf4ff; font-size: 9px; font-weight: 800; letter-spacing: .8px; }
+    .auth-story-kicker svg { width: 14px; height: 14px; }
+    .auth-story h2 { margin: 22px 0 12px; color: white; font-size: clamp(31px, 4vw, 43px); font-weight: 750; line-height: 1.12; letter-spacing: -1.3px; }
+    .auth-story-copy p { max-width: 315px; margin: 0; color: #e1ebff; font-size: 13px; line-height: 1.7; }
+    .auth-story-foot { position: relative; z-index: 1; color: #dce8ff; font-size: 10px; }
+    .auth-form-pane { display: flex; align-items: center; justify-content: center; padding: 40px clamp(28px, 5vw, 60px); }
+    .auth-form-wrap { width: min(100%, 390px); }
+    .auth-mobile-brand { display: none; }
+    .auth-heading { margin: 0; color: var(--ink); font-size: 25px; font-weight: 760; letter-spacing: -.55px; }
+    .auth-lead { margin: 7px 0 23px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+    .auth-demo-note { display: flex; gap: 9px; margin: 0 0 18px; padding: 10px 11px; border: 1px solid #b2ddff; border-radius: 10px; background: #eff8ff; color: #175cd3; font-size: 10px; line-height: 1.5; }
+    .auth-demo-note svg { width: 16px; height: 16px; flex: none; }
+    .auth-form { display: grid; gap: 13px; }
+    .auth-field { display: grid; gap: 6px; }
+    .auth-field label { color: #344054; font-size: 10px; font-weight: 700; }
+    .auth-input-wrap { position: relative; }
+    .auth-input { width: 100%; height: 43px; padding: 0 12px; border: 1px solid #d0d5dd; border-radius: 9px; outline: none; background: #fff; color: var(--ink); font-size: 12px; transition: border-color .15s, box-shadow .15s; }
+    .auth-input::placeholder { color: #a0a8b5; }
+    .auth-input:focus { border-color: #84adff; box-shadow: 0 0 0 3px rgb(21 94 239 / 12%); }
+    .auth-field.invalid .auth-input { border-color: #f04438; }
+    .field-error { min-height: 0; color: #d92d20; font-size: 10px; line-height: 1.3; }
+    .field-error:empty { display: none; }
+    .auth-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: -2px; }
+    .auth-link { padding: 0; border: 0; background: none; color: var(--blue); font-size: 10px; font-weight: 700; text-decoration: none; }
+    .auth-link:hover { color: var(--blue-dark); text-decoration: underline; }
+    .auth-primary { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 8px; margin-top: 2px; border: 0; border-radius: 9px; background: var(--blue); color: #fff; font-size: 12px; font-weight: 750; box-shadow: 0 5px 12px rgb(21 94 239 / 18%); transition: background .15s, transform .15s; }
+    .auth-primary:hover { transform: translateY(-1px); background: var(--blue-dark); }
+    .auth-primary:focus-visible, .auth-link:focus-visible { outline: 3px solid #b2ccff; outline-offset: 2px; }
+    .auth-switch { margin: 19px 0 0; color: var(--muted); font-size: 11px; text-align: center; }
+    .auth-switch button { margin-left: 3px; }
+    .auth-error { min-height: 0; margin: 0; color: #b42318; font-size: 10px; line-height: 1.45; }
+    .auth-error:empty { display: none; }
+    .auth-success { margin: 0; color: #027a48; font-size: 10px; line-height: 1.45; }
+    .auth-success:empty { display: none; }
+    .auth-security-foot { margin: 18px 0 0; color: var(--quiet); font-size: 9px; line-height: 1.5; text-align: center; }
+    .password-hint { color: var(--quiet); font-size: 9px; line-height: 1.4; }
+    .profile-actions { display: flex; align-items: center; gap: 10px; margin-top: 17px; }
+    .logout-button { min-height: 35px; padding: 0 12px; border: 1px solid #fecdca; border-radius: 8px; background: #fff; color: #b42318; font-size: 10px; font-weight: 700; }
+    .logout-button:hover { background: #fff5f4; }
+    .profile-demo-note { margin-top: 14px; padding: 9px 10px; border-radius: 9px; background: #f6f8fc; color: var(--muted); font-size: 9px; line-height: 1.5; }
+    body.demo-authenticated .topbar { position: sticky; }
+    @media (max-width: 760px) {
+      .auth-shell { min-height: 100svh; align-items: start; padding: 0; background: #fff; }
+      .auth-card { display: block; width: 100%; min-height: 100svh; border: 0; border-radius: 0; box-shadow: none; }
+      .auth-story { display: none; }
+      .auth-form-pane { min-height: 100svh; align-items: flex-start; padding: max(25px, env(safe-area-inset-top)) 22px max(26px, env(safe-area-inset-bottom)); }
+      .auth-form-wrap { width: 100%; max-width: 440px; margin: 0 auto; padding-top: 4px; }
+      .auth-mobile-brand { display: inline-flex; margin-bottom: 38px; }
+      .auth-heading { font-size: 24px; }
+      .auth-lead { margin-bottom: 20px; }
+      .auth-form { gap: 14px; }
+      .auth-input { height: 46px; font-size: 13px; }
+      .auth-primary { min-height: 47px; font-size: 13px; }
+      .profile-actions { flex-wrap: wrap; }
+    }
+    @media (max-width: 380px) {
+      .auth-form-pane { padding-right: 17px; padding-left: 17px; }
+      .auth-mobile-brand { margin-bottom: 30px; }
+    }
   </style>
 </head>
 <body>
-  <div class="app">
+  <section class="auth-shell" id="auth-shell" aria-label="CHOCO demo account access">
+    <div class="auth-card">
+      <div class="auth-story">
+        <a class="brand" href="#login" data-auth-view="login" aria-label="CHOCO home">
+          <span class="leaf-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19.8 3.6C12.6 3.8 6.2 5 4.2 10.1c-1.2 3 .4 6.2 3.2 6.2 4.4 0 7.7-4.6 9.3-8.1-1 5.6-4.4 9.2-9.5 10.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.8 19.5c-.6.4-1.2.7-1.9 1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+          <span><span class="brand-name">CHOCO</span><span class="brand-tagline">Smart Savings. Brighter Future.</span></span>
+        </a>
+        <div class="auth-story-copy">
+          <span class="auth-story-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v2M5.6 5.6 7 7M3 12h2m14 0h2m-3.6-5L19.8 5.6M8 16.5a5 5 0 1 1 8 0c-.8.7-1 1.3-1 2h-6c0-.7-.2-1.3-1-2ZM9 21h6"/></svg>CHOCO DEMO EXPERIENCE</span>
+          <h2>Small steps.<br>Brighter futures.</h2>
+          <p>Explore a friendly savings and investment dashboard made for learning. Your demo profile stays in this browser session only.</p>
+        </div>
+        <div class="auth-story-foot">Smart Savings. Brighter Future.</div>
+      </div>
+      <div class="auth-form-pane">
+        <div class="auth-form-wrap">
+          <a class="brand auth-mobile-brand" href="#login" data-auth-view="login" aria-label="CHOCO home">
+            <span class="leaf-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19.8 3.6C12.6 3.8 6.2 5 4.2 10.1c-1.2 3 .4 6.2 3.2 6.2 4.4 0 7.7-4.6 9.3-8.1-1 5.6-4.4 9.2-9.5 10.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.8 19.5c-.6.4-1.2.7-1.9 1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+            <span><span class="brand-name">CHOCO</span><span class="brand-tagline">Smart Savings. Brighter Future.</span></span>
+          </a>
+          <div class="auth-view" id="login-view">
+            <h1 class="auth-heading">Welcome back</h1>
+            <p class="auth-lead">Sign in to continue to your CHOCO demo dashboard.</p>
+            <div class="auth-demo-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><strong>Demo prototype.</strong> Use fictional details only. Passwords are not checked against an account, sent, or saved.</span></div>
+            <form class="auth-form" id="login-form" novalidate>
+              <div class="auth-field" id="login-email-field"><label for="login-email">Email address</label><input class="auth-input" id="login-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required><span class="field-error" id="login-email-error" aria-live="polite"></span></div>
+              <div class="auth-field" id="login-password-field"><label for="login-password">Password</label><div class="auth-input-wrap"><input class="auth-input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Enter any 8+ characters" required></div><span class="field-error" id="login-password-error" aria-live="polite"></span></div>
+              <div class="auth-row"><span class="password-hint">Demo checks format only</span><button class="auth-link" type="button" data-auth-view="forgot">Forgot password?</button></div>
+              <p class="auth-error" id="login-error" role="alert"></p>
+              <p class="auth-success" id="login-success" role="status" aria-live="polite"></p>
+              <button class="auth-primary" type="submit">Continue to demo dashboard <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="auth-switch">New to CHOCO? <button class="auth-link" type="button" data-auth-view="register">Create a demo profile</button></p>
+            <p class="auth-security-foot">Demo access only · No real funds, identity checks, or secure authentication are connected.</p>
+          </div>
+
+          <div class="auth-view" id="register-view" hidden>
+            <h1 class="auth-heading">Create your demo profile</h1>
+            <p class="auth-lead">A quick, private walkthrough of the CHOCO dashboard.</p>
+            <div class="auth-demo-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><strong>Use fictional details only.</strong> Nothing is sent to a server. Your demo name and email remain in memory until you leave or refresh this page.</span></div>
+            <form class="auth-form" id="register-form" novalidate>
+              <div class="auth-field" id="register-name-field"><label for="register-name">Full name</label><input class="auth-input" id="register-name" name="name" type="text" autocomplete="name" placeholder="Alex Example" required><span class="field-error" id="register-name-error" aria-live="polite"></span></div>
+              <div class="auth-field" id="register-email-field"><label for="register-email">Email address</label><input class="auth-input" id="register-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="alex@example.com" required><span class="field-error" id="register-email-error" aria-live="polite"></span></div>
+              <div class="auth-field" id="register-password-field"><label for="register-password">Create password</label><input class="auth-input" id="register-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required><span class="password-hint">Format check only. Do not reuse a real password.</span><span class="field-error" id="register-password-error" aria-live="polite"></span></div>
+              <div class="auth-field" id="register-confirm-field"><label for="register-confirm">Confirm password</label><input class="auth-input" id="register-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Type it again" required><span class="field-error" id="register-confirm-error" aria-live="polite"></span></div>
+              <p class="auth-error" id="register-error" role="alert"></p>
+              <button class="auth-primary" type="submit">Create demo profile <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="auth-switch">Already have a demo profile? <button class="auth-link" type="button" data-auth-view="login">Sign in</button></p>
+            <p class="auth-security-foot">Passwords are cleared after submission and never stored. This is not production authentication.</p>
+          </div>
+
+          <div class="auth-view" id="forgot-view" hidden>
+            <h1 class="auth-heading">Reset your password</h1>
+            <p class="auth-lead">Enter the email used for your demo profile.</p>
+            <div class="auth-demo-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>This screen is a design preview. Password reset email is not available in demo mode.</span></div>
+            <form class="auth-form" id="forgot-form" novalidate>
+              <div class="auth-field" id="forgot-email-field"><label for="forgot-email">Email address</label><input class="auth-input" id="forgot-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required><span class="field-error" id="forgot-email-error" aria-live="polite"></span></div>
+              <p class="auth-error" id="forgot-error" role="alert"></p>
+              <p class="auth-success" id="forgot-success" role="status" aria-live="polite"></p>
+              <button class="auth-primary" type="submit">Continue</button>
+            </form>
+            <p class="auth-switch"><button class="auth-link" type="button" data-auth-view="login">← Back to sign in</button></p>
+            <p class="auth-security-foot">No email is collected, saved, or sent by this prototype.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app" id="dashboard-app" hidden>
     <aside class="sidebar" aria-label="Main navigation">
       <a class="brand" href="#overview" aria-label="CHOCO home">
         <span class="leaf-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19.8 3.6C12.6 3.8 6.2 5 4.2 10.1c-1.2 3 .4 6.2 3.2 6.2 4.4 0 7.7-4.6 9.3-8.1-1 5.6-4.4 9.2-9.5 10.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.8 19.5c-.6.4-1.2.7-1.9 1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
@@ -250,7 +390,7 @@
         <div class="top-title">Your dashboard</div>
         <div class="top-actions">
           <span class="demo-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v2M5.6 5.6 7 7M3 12h2m14 0h2m-3.6-5L19.8 5.6M8 16.5a5 5 0 1 1 8 0c-.8.7-1 1.3-1 2h-6c0-.7-.2-1.3-1-2ZM9 21h6"/></svg>DEMO ACCOUNT</span>
-          <button class="avatar" type="button" data-go="profile" aria-label="Open profile">JD</button>
+          <button class="avatar" id="header-avatar" type="button" data-go="profile" aria-label="Open profile">JD</button>
         </div>
       </header>
 
@@ -314,8 +454,10 @@
         <section id="profile" class="profile-section" aria-label="Profile and account information">
           <article class="card profile-card">
             <div class="section-head"><h2>Profile</h2><span class="section-tag">DEMO PROFILE</span></div>
-            <div class="profile-person"><div class="profile-avatar" aria-hidden="true">JD</div><div><div class="profile-name">Jordan Davis</div><div class="profile-email">jordan.davis@example.com · sample account</div></div></div>
+            <div class="profile-person"><div class="profile-avatar" id="profile-avatar" aria-hidden="true">JD</div><div><div class="profile-name" id="profile-name">Jordan Davis</div><div class="profile-email" id="profile-email">jordan.davis@example.com · sample account</div></div></div>
             <div class="profile-fields"><div><div class="field-label">ACCOUNT TYPE</div><div class="field-value">CHOCO Demo</div></div><div><div class="field-label">PREFERRED CURRENCY</div><div class="field-value">USD · US Dollar</div></div></div>
+            <div class="profile-demo-note">Demo profile stored only in this page’s memory. Refreshing or signing out clears it.</div>
+            <div class="profile-actions"><button class="logout-button" id="logout-button" type="button">Sign out</button><span class="password-hint">Demo session · no password saved</span></div>
           </article>
           <article class="card account-card">
             <div class="section-head"><h2>Account information</h2><span class="section-tag">SIMULATED</span></div>
@@ -332,7 +474,7 @@
     </div>
   </div>
 
-  <nav class="mobile-nav" aria-label="Mobile navigation">
+  <nav class="mobile-nav" aria-label="Mobile navigation" hidden>
     <a href="#overview" data-section="overview" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Home</span></a>
     <a href="#savings" data-section="savings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8.5h-2.1a3 3 0 0 0 0 6H19"/><path d="M5 6.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/></svg><span>Savings</span></a>
     <a href="#investments" data-section="investments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg><span>Invest</span></a>
@@ -343,10 +485,131 @@
 
   <script>
     (() => {
+      const authShell = document.getElementById('auth-shell');
+      const dashboardApp = document.getElementById('dashboard-app');
+      const mobileNav = document.querySelector('.mobile-nav');
       const links = [...document.querySelectorAll('[data-section]')];
       const sections = [...document.querySelectorAll('main section[id]')];
       const toast = document.querySelector('.toast');
       let toastTimer;
+      let registeredDemoProfile = null;
+      let activeDemoProfile = null;
+
+      const emailLooksValid = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      const setFieldError = (fieldId, errorId, message) => {
+        const field = document.getElementById(fieldId);
+        field.classList.toggle('invalid', Boolean(message));
+        document.getElementById(errorId).textContent = message;
+      };
+      const clearMessage = id => { document.getElementById(id).textContent = ''; };
+      const clearPasswordInputs = form => form.querySelectorAll('input[type="password"]').forEach(input => { input.value = ''; });
+
+      function showAuthView(viewName) {
+        authShell.hidden = false;
+        dashboardApp.hidden = true;
+        mobileNav.hidden = true;
+        document.body.classList.remove('demo-authenticated');
+        document.querySelectorAll('.auth-view').forEach(view => { view.hidden = view.id !== `${viewName}-view`; });
+        document.querySelectorAll('.auth-error, .auth-success').forEach(node => { node.textContent = ''; });
+        document.querySelectorAll('.auth-field').forEach(field => field.classList.remove('invalid'));
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.querySelectorAll('[data-auth-view]').forEach(control => control.addEventListener('click', event => {
+        event.preventDefault();
+        showAuthView(control.dataset.authView);
+      }));
+
+      document.querySelectorAll('.auth-field input').forEach(input => input.addEventListener('input', () => {
+        const field = input.closest('.auth-field');
+        field.classList.remove('invalid');
+        const error = field.querySelector('.field-error');
+        if (error) error.textContent = '';
+      }));
+
+      document.getElementById('login-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const email = document.getElementById('login-email').value.trim();
+        const passwordInput = document.getElementById('login-password');
+        const passwordLength = passwordInput.value.length;
+        passwordInput.value = '';
+        clearMessage('login-error');
+        clearMessage('login-success');
+        setFieldError('login-email-field', 'login-email-error', emailLooksValid(email) ? '' : 'Enter a valid demo email address.');
+        setFieldError('login-password-field', 'login-password-error', passwordLength >= 8 ? '' : 'Enter at least 8 characters for this demo.');
+        if (!emailLooksValid(email) || passwordLength < 8) return;
+
+        const registeredEmail = registeredDemoProfile?.email.toLowerCase();
+        const name = registeredEmail === email.toLowerCase()
+          ? registeredDemoProfile.name
+          : email.split('@')[0].replace(/[._+-]+/g, ' ').replace(/\d+/g, '').trim().replace(/\b\w/g, char => char.toUpperCase()) || 'Demo User';
+        activeDemoProfile = { name, email };
+        form.reset();
+        showDashboard(activeDemoProfile);
+      });
+
+      document.getElementById('register-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const name = document.getElementById('register-name').value.trim();
+        const email = document.getElementById('register-email').value.trim();
+        const passwordsLongEnough = document.getElementById('register-password').value.length >= 8;
+        const passwordsMatch = document.getElementById('register-password').value === document.getElementById('register-confirm').value;
+        clearPasswordInputs(form);
+        clearMessage('register-error');
+
+        setFieldError('register-name-field', 'register-name-error', name.length >= 2 ? '' : 'Enter a name with at least 2 characters.');
+        setFieldError('register-email-field', 'register-email-error', emailLooksValid(email) ? '' : 'Enter a valid demo email address.');
+        setFieldError('register-password-field', 'register-password-error', passwordsLongEnough ? '' : 'Use at least 8 characters for the demo format check.');
+        setFieldError('register-confirm-field', 'register-confirm-error', !passwordsMatch ? 'The passwords must match.' : !passwordsLongEnough ? 'Confirm a password with at least 8 characters.' : '');
+
+        if (name.length < 2 || !emailLooksValid(email) || !passwordsLongEnough || !passwordsMatch) return;
+        registeredDemoProfile = { name, email };
+        form.reset();
+        showAuthView('login');
+        document.getElementById('login-email').value = email;
+        document.getElementById('login-success').textContent = 'Demo profile ready for this page session. Enter any 8+ characters to continue; credentials are not checked or saved.';
+      });
+
+      document.getElementById('forgot-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const emailInput = document.getElementById('forgot-email');
+        const email = emailInput.value.trim();
+        clearMessage('forgot-error');
+        clearMessage('forgot-success');
+        setFieldError('forgot-email-field', 'forgot-email-error', emailLooksValid(email) ? '' : 'Enter a valid demo email address.');
+        emailInput.value = '';
+        if (!emailLooksValid(email)) return;
+        document.getElementById('forgot-success').textContent = 'Demo only: no account was checked and no reset email was sent.';
+      });
+
+      function initialsFor(name) {
+        return name.split(/\s+/).filter(Boolean).slice(0, 2).map(part => part[0].toUpperCase()).join('') || 'CD';
+      }
+
+      function showDashboard(profile) {
+        document.getElementById('welcome-title').textContent = `Good morning, ${profile.name.split(/\s+/)[0]}`;
+        document.getElementById('header-avatar').textContent = initialsFor(profile.name);
+        document.getElementById('profile-avatar').textContent = initialsFor(profile.name);
+        document.getElementById('profile-name').textContent = profile.name;
+        document.getElementById('profile-email').textContent = `${profile.email} · fictional demo profile`;
+        authShell.hidden = true;
+        dashboardApp.hidden = false;
+        mobileNav.hidden = false;
+        document.body.classList.add('demo-authenticated');
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      document.getElementById('logout-button').addEventListener('click', () => {
+        activeDemoProfile = null;
+        registeredDemoProfile = null;
+        document.getElementById('login-form').reset();
+        document.getElementById('register-form').reset();
+        document.getElementById('forgot-form').reset();
+        showAuthView('login');
+      });
 
       function setActive(id) {
         links.forEach(link => {
@@ -393,7 +656,7 @@
         clearTimeout(toastTimer);
         toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
       }
-      document.querySelectorAll('.brand').forEach(brand => brand.addEventListener('click', event => {
+      document.querySelectorAll('#dashboard-app .brand').forEach(brand => brand.addEventListener('click', event => {
         if (location.hash === '#overview' || location.hash === '') {
           event.preventDefault();
           document.getElementById('overview').scrollIntoView({ behavior: 'smooth' });
