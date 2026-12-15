@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#155eef">
+  <meta name="description" content="CHOCO demo dashboard — Smart Savings. Brighter Future.">
+  <title>CHOCO — Smart Savings. Brighter Future.</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --blue: #155eef;
+      --blue-dark: #1047bd;
+      --blue-pale: #eef4ff;
+      --ink: #101828;
+      --text: #344054;
+      --muted: #667085;
+      --quiet: #98a2b3;
+      --line: #eaecf0;
+      --canvas: #f6f8fc;
+      --green: #039855;
+      --radius: 18px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    body { margin: 0; min-width: 320px; color: var(--ink); background: var(--canvas); }
+    button, a { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .app { min-height: 100vh; }
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; z-index: 30; display: flex; width: 248px; flex-direction: column;
+      padding: 26px 16px 20px 20px; background: #fff; border-right: 1px solid var(--line);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; min-width: 0; }
+    .leaf-mark { display: grid; width: 40px; height: 40px; flex: 0 0 40px; place-items: center; border-radius: 13px; background: var(--blue-pale); color: var(--blue); }
+    .leaf-mark svg { width: 25px; height: 25px; }
+    .brand-name { margin: 0; font-size: 19px; font-weight: 850; letter-spacing: 1.35px; line-height: 1.1; }
+    .brand-tagline { margin-top: 4px; color: var(--muted); font-size: 9px; white-space: nowrap; }
+    .menu-label { margin: 46px 0 11px 12px; color: var(--quiet); font-size: 10px; font-weight: 800; letter-spacing: 1.2px; }
+    .nav-list { display: grid; gap: 5px; }
+    .nav-link { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 0 12px; border-radius: 11px; color: #475467; font-size: 13px; font-weight: 550; transition: background .15s, color .15s; }
+    .nav-link:hover { background: #f7f9fc; color: var(--blue); }
+    .nav-link.active { background: var(--blue-pale); color: var(--blue); font-weight: 750; }
+    .nav-link svg { width: 19px; height: 19px; flex: none; }
+    .sidebar-note { display: flex; align-items: flex-start; gap: 9px; margin-top: auto; padding: 13px; border-radius: 13px; background: #f3f7ff; color: #475467; font-size: 11px; line-height: 1.5; }
+    .sidebar-note svg { width: 17px; height: 17px; flex: none; color: var(--blue); }
+    .workspace { min-height: 100vh; margin-left: 248px; }
+    .topbar { position: sticky; top: 0; z-index: 20; display: flex; height: 72px; align-items: center; justify-content: space-between; padding: 0 32px; background: rgb(255 255 255 / 94%); border-bottom: 1px solid var(--line); backdrop-filter: blur(12px); }
+    .top-title { color: #344054; font-size: 14px; font-weight: 650; }
+    .top-actions { display: flex; align-items: center; gap: 17px; }
+    .demo-chip { display: inline-flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 30px; background: #fff7e8; color: #b54708; font-size: 9px; font-weight: 850; letter-spacing: .55px; }
+    .demo-chip svg { width: 14px; height: 14px; }
+    .avatar { display: grid; width: 35px; height: 35px; place-items: center; border: 0; border-radius: 50%; background: var(--blue-pale); color: var(--blue); font-size: 11px; font-weight: 800; }
+    main { width: min(100%, 1510px); margin: 0 auto; padding: 24px 32px 34px; }
+    .demo-banner { display: flex; align-items: flex-start; gap: 9px; padding: 11px 14px; border: 1px solid #b2ddff; border-radius: 11px; background: #eff8ff; color: #175cd3; font-size: 11px; font-weight: 650; line-height: 1.5; }
+    .demo-banner svg { width: 17px; height: 17px; flex: none; margin-top: 1px; }
+    section { scroll-margin-top: 93px; }
+    .welcome { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin: 23px 0 20px; }
+    h1 { margin: 0; font-size: clamp(21px, 2.4vw, 26px); font-weight: 760; letter-spacing: -.5px; }
+    .welcome p { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
+    .period { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: #475467; font-size: 11px; white-space: nowrap; }
+    .period svg { width: 15px; height: 15px; color: var(--muted); }
+    .card { border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: 0 1px 2px rgb(16 24 40 / 3%); }
+    .balance-card { position: relative; overflow: hidden; padding: 25px 26px 22px; border: 0; color: #fff; background: linear-gradient(116deg, #155eef 0%, #3478f6 100%); box-shadow: 0 12px 25px rgb(21 94 239 / 15%); }
+    .balance-card::after { position: absolute; top: -90px; right: -48px; width: 250px; height: 250px; border: 1px solid rgb(255 255 255 / 12%); border-radius: 50%; content: ""; box-shadow: 0 0 0 30px rgb(255 255 255 / 4%), 0 0 0 65px rgb(255 255 255 / 3%); pointer-events: none; }
+    .balance-top, .balance-bottom { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; }
+    .balance-label { color: #dce8ff; font-size: 10px; font-weight: 800; letter-spacing: 1px; }
+    .sim-pill { margin-left: auto; padding: 5px 9px; border-radius: 30px; background: rgb(255 255 255 / 17%); font-size: 9px; font-weight: 850; letter-spacing: .6px; }
+    .balance-value { position: relative; z-index: 1; margin: 9px 0 3px; font-size: clamp(34px, 4vw, 41px); font-weight: 780; letter-spacing: -1.2px; }
+    .balance-sub { position: relative; z-index: 1; color: #dce8ff; font-size: 11px; }
+    .balance-bottom { margin-top: 21px; color: #dce8ff; font-size: 10px; }
+    .balance-bottom .rise { color: #b6f2d0; font-size: 12px; font-weight: 800; }
+    .balance-bottom .locked { display: inline-flex; align-items: center; gap: 5px; margin-left: auto; color: white; font-size: 10px; }
+    .balance-bottom svg { width: 14px; height: 14px; }
+    .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .metric-card { min-height: 132px; padding: 17px 18px; }
+    .metric-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; font-weight: 650; }
+    .metric-icon { display: grid; width: 33px; height: 33px; flex: none; place-items: center; border-radius: 10px; background: #eff8ff; color: #1570ef; }
+    .metric-icon.green { background: #ecfdf3; color: #039855; }
+    .metric-icon.orange { background: #fff6ed; color: #dc6803; }
+    .metric-icon svg { width: 18px; height: 18px; }
+    .metric-value { margin: 10px 0 5px; font-size: clamp(18px, 2.1vw, 22px); font-weight: 760; letter-spacing: -.45px; white-space: nowrap; }
+    .metric-change { color: var(--muted); font-size: 10px; }
+    .content-grid { display: grid; grid-template-columns: minmax(270px, .9fr) minmax(0, 1.35fr); gap: 18px; margin-top: 18px; align-items: stretch; }
+    .panel { padding: 19px 20px; }
+    .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .section-head h2 { margin: 0; font-size: 14px; font-weight: 760; letter-spacing: -.15px; }
+    .section-tag { color: var(--quiet); font-size: 8px; font-weight: 850; letter-spacing: .55px; text-align: right; }
+    .goal-list { display: grid; gap: 18px; margin-top: 20px; }
+    .goal-title-row { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; }
+    .goal-name { color: #344054; font-weight: 650; }
+    .goal-numbers { color: #475467; font-weight: 650; white-space: nowrap; }
+    .progress-track { height: 7px; overflow: hidden; margin-top: 8px; border-radius: 99px; background: #f2f4f7; }
+    .progress-fill { height: 100%; border-radius: inherit; background: var(--blue); }
+    .progress-fill.green { background: #12b76a; }
+    .progress-fill.orange { background: #f79009; }
+    .goal-percent { margin-top: 5px; color: var(--quiet); font-size: 9px; }
+    .panel-foot { display: flex; align-items: center; gap: 6px; margin-top: 16px; padding-top: 12px; border-top: 1px solid #eaecf0; color: var(--quiet); font-size: 9px; }
+    .panel-foot svg { width: 14px; height: 14px; flex: none; }
+    .portfolio-top { display: flex; align-items: end; gap: 12px; margin-top: 15px; }
+    .portfolio-label { color: var(--muted); font-size: 10px; }
+    .portfolio-value { margin-top: 4px; font-size: 23px; font-weight: 760; letter-spacing: -.6px; }
+    .return-chip { margin: 0 0 3px auto; padding: 6px 9px; border-radius: 20px; background: #ecfdf3; color: #027a48; font-size: 10px; font-weight: 800; white-space: nowrap; }
+    .chart { width: 100%; height: 135px; margin-top: 8px; overflow: visible; }
+    .chart-grid { stroke: #f2f4f7; stroke-width: 1; }
+    .chart-fill { fill: url(#area); }
+    .chart-line { fill: none; stroke: var(--blue); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .chart-dot { fill: #fff; stroke: var(--blue); stroke-width: 2; }
+    .chart-months { display: flex; justify-content: space-between; margin-top: -2px; color: var(--quiet); font-size: 8px; font-weight: 700; }
+    .transactions { margin-top: 18px; padding: 19px 20px 12px; }
+    .transaction-table { width: 100%; border-collapse: collapse; margin-top: 12px; text-align: left; }
+    .transaction-table th { padding: 9px 8px; color: var(--quiet); font-size: 8px; font-weight: 850; letter-spacing: .55px; }
+    .transaction-table th:first-child, .transaction-table td:first-child { padding-left: 0; }
+    .transaction-table th:last-child, .transaction-table td:last-child { padding-right: 0; text-align: right; }
+    .transaction-table td { padding: 10px 8px; border-top: 1px solid #f2f4f7; color: #475467; font-size: 10px; }
+    .transaction-title { display: flex; align-items: center; gap: 10px; color: #344054; font-weight: 650; }
+    .transaction-icon { display: grid; width: 33px; height: 33px; flex: none; place-items: center; border-radius: 9px; background: #f2f4f7; color: #667085; }
+    .transaction-icon svg { width: 16px; height: 16px; }
+    .transaction-sub { margin-top: 3px; color: var(--quiet); font-size: 8px; font-weight: 450; }
+    .amount { font-weight: 750; white-space: nowrap; }
+    .amount.positive { color: var(--green); }
+    .amount.neutral { color: #344054; }
+    .profile-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; margin-top: 18px; }
+    .profile-card, .account-card { padding: 19px 20px; }
+    .profile-person { display: flex; align-items: center; gap: 13px; margin-top: 17px; }
+    .profile-avatar { display: grid; width: 48px; height: 48px; flex: none; place-items: center; border-radius: 50%; background: linear-gradient(135deg, #dbeafe, #eef4ff); color: var(--blue); font-weight: 800; }
+    .profile-name { font-size: 13px; font-weight: 750; }
+    .profile-email { margin-top: 4px; color: var(--muted); font-size: 10px; }
+    .profile-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+    .field-label { color: var(--quiet); font-size: 8px; font-weight: 800; letter-spacing: .45px; }
+    .field-value { margin-top: 4px; color: #344054; font-size: 10px; font-weight: 600; }
+    .account-list { display: grid; gap: 12px; margin-top: 17px; }
+    .account-row { display: flex; align-items: center; gap: 9px; color: #475467; font-size: 10px; }
+    .account-row svg { width: 16px; height: 16px; color: var(--blue); }
+    .account-row strong { margin-left: auto; color: #344054; font-weight: 700; text-align: right; }
+    .page-foot { padding: 20px 0 4px; color: var(--quiet); font-size: 10px; text-align: center; }
+    .mobile-brand { display: none; }
+    .mobile-nav { display: none; }
+    .toast { position: fixed; z-index: 80; right: 18px; bottom: 18px; max-width: min(360px, calc(100vw - 36px)); padding: 12px 15px; transform: translateY(18px); border: 1px solid #b2ddff; border-radius: 12px; background: #fff; box-shadow: 0 10px 32px rgb(16 24 40 / 15%); color: #175cd3; font-size: 12px; font-weight: 650; opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .icon-button { display: inline-flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: #475467; font-size: 10px; font-weight: 650; }
+    .icon-button:hover { border-color: #b2ccff; background: #f8faff; }
+    .icon-button svg { width: 15px; height: 15px; }
+    @media (min-width: 1440px) { main { padding-top: 28px; } .balance-card { padding-top: 28px; padding-bottom: 24px; } }
+    @media (max-width: 1050px) {
+      .sidebar { width: 218px; padding-left: 15px; }
+      .workspace { margin-left: 218px; }
+      main { padding-right: 22px; padding-left: 22px; }
+      .topbar { padding-right: 22px; padding-left: 22px; }
+      .content-grid { grid-template-columns: minmax(240px, .85fr) minmax(0, 1.15fr); gap: 13px; }
+      .metric-grid { gap: 11px; }
+      .metric-card { padding-right: 13px; padding-left: 13px; }
+      .panel { padding-right: 16px; padding-left: 16px; }
+    }
+    @media (max-width: 760px) {
+      html { scroll-padding-top: 78px; }
+      .sidebar { display: none; }
+      .workspace { margin-left: 0; padding-bottom: 72px; }
+      .topbar { height: 62px; padding: 0 16px; }
+      .mobile-brand { display: flex; }
+      .mobile-brand .leaf-mark { width: 34px; height: 34px; flex-basis: 34px; border-radius: 11px; }
+      .mobile-brand .leaf-mark svg { width: 21px; height: 21px; }
+      .mobile-brand .brand-name { font-size: 16px; }
+      .mobile-brand .brand-tagline { font-size: 8px; }
+      .top-title { display: none; }
+      .top-actions { gap: 8px; }
+      .demo-chip { padding: 7px 8px; font-size: 8px; }
+      .demo-chip svg { width: 12px; height: 12px; }
+      .avatar { width: 32px; height: 32px; }
+      main { padding: 15px 15px 22px; }
+      .demo-banner { gap: 7px; padding: 10px; font-size: 10px; }
+      .welcome { margin: 18px 0 16px; }
+      .welcome p { font-size: 11px; }
+      .period { display: none; }
+      .balance-card { padding: 20px 18px 17px; border-radius: 16px; }
+      .balance-value { font-size: 35px; }
+      .balance-bottom { font-size: 9px; }
+      .balance-bottom .locked { font-size: 9px; }
+      .metric-grid { grid-template-columns: 1fr; gap: 9px; margin-top: 13px; }
+      .metric-card { display: grid; min-height: 0; grid-template-columns: 1fr auto; grid-template-rows: auto auto; padding: 13px 14px; }
+      .metric-head { display: contents; }
+      .metric-head > span:first-child { grid-column: 1; grid-row: 1; align-self: center; }
+      .metric-icon { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+      .metric-value { grid-column: 1; grid-row: 2; margin: 5px 0 0; font-size: 20px; }
+      .metric-change { display: none; }
+      .content-grid { grid-template-columns: 1fr; gap: 13px; margin-top: 13px; }
+      .panel { padding: 16px; }
+      .goal-list { gap: 16px; margin-top: 17px; }
+      .chart { height: 125px; }
+      .transactions { margin-top: 13px; padding: 16px 14px 10px; }
+      .transaction-table { margin-top: 8px; }
+      .transaction-table thead { display: none; }
+      .transaction-table tbody, .transaction-table tr { display: block; width: 100%; }
+      .transaction-table tr { position: relative; min-height: 59px; padding: 9px 0; border-top: 1px solid #f2f4f7; }
+      .transaction-table td { display: block; padding: 0; border: 0; }
+      .transaction-table td:first-child { padding-right: 95px; }
+      .transaction-table td:nth-child(2) { position: absolute; top: 35px; right: 0; color: var(--muted); font-size: 8px; }
+      .transaction-table td:last-child { position: absolute; top: 11px; right: 0; text-align: right; }
+      .transaction-title { gap: 8px; font-size: 9px; }
+      .transaction-icon { width: 30px; height: 30px; }
+      .transaction-sub { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 8px; }
+      .amount { font-size: 10px; }
+      .profile-section { grid-template-columns: 1fr; gap: 13px; margin-top: 13px; }
+      .profile-card, .account-card { padding: 16px; }
+      .mobile-nav { position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px max(7px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgb(255 255 255 / 97%); box-shadow: 0 -4px 15px rgb(16 24 40 / 4%); backdrop-filter: blur(14px); }
+      .mobile-nav a { display: grid; min-height: 49px; align-content: center; justify-items: center; gap: 3px; border-radius: 10px; color: var(--muted); font-size: 8px; font-weight: 650; }
+      .mobile-nav a svg { width: 18px; height: 18px; }
+      .mobile-nav a.active { background: var(--blue-pale); color: var(--blue); }
+      .page-foot { font-size: 9px; }
+    }
+    @media (max-width: 380px) {
+      main { padding-right: 11px; padding-left: 11px; }
+      .mobile-brand .brand-tagline { max-width: 139px; overflow: hidden; text-overflow: ellipsis; }
+      .topbar { padding-right: 11px; padding-left: 11px; }
+      .demo-chip { font-size: 7px; }
+      .balance-value { font-size: 31px; }
+      .balance-bottom { flex-wrap: wrap; }
+      .balance-bottom .locked { margin-left: auto; }
+      .transaction-title { font-size: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="CHOCO home">
+        <span class="leaf-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19.8 3.6C12.6 3.8 6.2 5 4.2 10.1c-1.2 3 .4 6.2 3.2 6.2 4.4 0 7.7-4.6 9.3-8.1-1 5.6-4.4 9.2-9.5 10.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.8 19.5c-.6.4-1.2.7-1.9 1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+        <span><span class="brand-name">CHOCO</span><span class="brand-tagline">Smart Savings. Brighter Future.</span></span>
+      </a>
+      <div class="menu-label">MENU</div>
+      <nav class="nav-list" aria-label="Dashboard sections">
+        <a class="nav-link active" href="#overview" data-section="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg>Overview</a>
+        <a class="nav-link" href="#savings" data-section="savings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8.5h-2.1a3 3 0 0 0 0 6H19"/><path d="M5 6.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/><path d="M6.5 6.5V5a2 2 0 0 1 2-2h8"/><circle cx="16.8" cy="11.5" r=".7" fill="currentColor"/></svg>Savings</a>
+        <a class="nav-link" href="#investments" data-section="investments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/><path d="M16.5 6H20v3.5"/></svg>Investments</a>
+        <a class="nav-link" href="#activity" data-section="activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h8l4 4V20a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M14.5 3.8v4h4M8.5 12h7M8.5 16h7"/></svg>Activity</a>
+        <a class="nav-link" href="#profile" data-section="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>Profile</a>
+      </nav>
+      <div class="sidebar-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><strong>Demo mode</strong><br>All figures are simulated. No real money is used.</span></div>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <a class="brand mobile-brand" href="#overview" aria-label="CHOCO home">
+          <span class="leaf-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M19.8 3.6C12.6 3.8 6.2 5 4.2 10.1c-1.2 3 .4 6.2 3.2 6.2 4.4 0 7.7-4.6 9.3-8.1-1 5.6-4.4 9.2-9.5 10.4" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.8 19.5c-.6.4-1.2.7-1.9 1" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></span>
+          <span><span class="brand-name">CHOCO</span><span class="brand-tagline">Smart Savings. Brighter Future.</span></span>
+        </a>
+        <div class="top-title">Your dashboard</div>
+        <div class="top-actions">
+          <span class="demo-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v2M5.6 5.6 7 7M3 12h2m14 0h2m-3.6-5L19.8 5.6M8 16.5a5 5 0 1 1 8 0c-.8.7-1 1.3-1 2h-6c0-.7-.2-1.3-1-2ZM9 21h6"/></svg>DEMO ACCOUNT</span>
+          <button class="avatar" type="button" data-go="profile" aria-label="Open profile">JD</button>
+        </div>
+      </header>
+
+      <main>
+        <div class="demo-banner" role="note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span><strong>SIMULATED DEMO DATA</strong> — All balances, returns and transactions are examples in USD. This dashboard is read-only; no real deposits or withdrawals are available.</span></div>
+
+        <section id="overview" aria-labelledby="welcome-title">
+          <div class="welcome"><div><h1 id="welcome-title">Good morning, Jordan <span aria-hidden="true">👋</span></h1><p>Here’s your simulated savings snapshot.</p></div><div class="period"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M7.5 3v4M16.5 3v4M4 9.5h16"/></svg>Demo period · 2025</div></div>
+          <article class="balance-card" aria-label="Simulated total demo balance">
+            <div class="balance-top"><span class="balance-label">TOTAL DEMO BALANCE</span><span class="sim-pill">SIMULATED</span></div>
+            <div class="balance-value">$24,680.50</div><div class="balance-sub">USD · example account balance</div>
+            <div class="balance-bottom"><span aria-hidden="true">↗</span><span class="rise">+$1,240.00</span><span>this month · simulated</span><span class="locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Read-only demo</span></div>
+          </article>
+          <div class="metric-grid" aria-label="Simulated account summary">
+            <article class="card metric-card"><div class="metric-head"><span>Savings balance · USD demo</span><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 8.5h-2.1a3 3 0 0 0 0 6H19"/><path d="M5 6.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/></svg></span></div><div class="metric-value">$15,250.00</div><div class="metric-change">+$500 this month · simulated</div></article>
+            <article class="card metric-card"><div class="metric-head"><span>Investments · USD demo</span><span class="metric-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span></div><div class="metric-value">$9,430.50</div><div class="metric-change">+4.8% simulated return</div></article>
+            <article class="card metric-card"><div class="metric-head"><span>Savings goal progress</span><span class="metric-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/><path d="M8 12h8"/></svg></span></div><div class="metric-value">68%</div><div class="metric-change">$6,800 of $10,000 · simulated</div></article>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <section id="savings" class="card panel" aria-labelledby="savings-title">
+            <div class="section-head"><h2 id="savings-title">Savings goals</h2><span class="section-tag">SIMULATED</span></div>
+            <div class="goal-list">
+              <div class="goal"><div class="goal-title-row"><span class="goal-name">Rainy day fund</span><span class="goal-numbers">$4,200 / $5,000</span></div><div class="progress-track"><div class="progress-fill" style="width:84%"></div></div><div class="goal-percent">84% of goal · demo USD</div></div>
+              <div class="goal"><div class="goal-title-row"><span class="goal-name">New laptop</span><span class="goal-numbers">$1,800 / $3,000</span></div><div class="progress-track"><div class="progress-fill green" style="width:60%"></div></div><div class="goal-percent">60% of goal · demo USD</div></div>
+              <div class="goal"><div class="goal-title-row"><span class="goal-name">Weekend getaway</span><span class="goal-numbers">$800 / $2,000</span></div><div class="progress-track"><div class="progress-fill orange" style="width:40%"></div></div><div class="goal-percent">40% of goal · demo USD</div></div>
+            </div>
+            <div class="panel-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Progress shown for demonstration only.</div>
+          </section>
+
+          <section id="investments" class="card panel" aria-labelledby="investments-title">
+            <div class="section-head"><h2 id="investments-title">Investment performance</h2><span class="section-tag">SIMULATED · 6 MONTHS</span></div>
+            <div class="portfolio-top"><div><div class="portfolio-label">Portfolio value · demo USD</div><div class="portfolio-value">$9,430.50</div></div><span class="return-chip">+4.8% simulated</span></div>
+            <svg class="chart" viewBox="0 0 600 150" preserveAspectRatio="none" role="img" aria-label="Illustrative simulated investment growth chart from July to December">
+              <defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#155eef" stop-opacity=".18"/><stop offset="1" stop-color="#155eef" stop-opacity="0"/></linearGradient></defs>
+              <path class="chart-grid" d="M4 15H596M4 55H596M4 95H596M4 135H596"/>
+              <path class="chart-fill" d="M5 103 L48 110 L91 98 L134 105 L177 83 L220 88 L263 72 L306 83 L349 59 L392 68 L435 47 L478 53 L521 30 L564 39 L596 20 L596 140 L5 140 Z"/>
+              <path class="chart-line" d="M5 103 L48 110 L91 98 L134 105 L177 83 L220 88 L263 72 L306 83 L349 59 L392 68 L435 47 L478 53 L521 30 L564 39 L596 20"/>
+              <circle class="chart-dot" cx="596" cy="20" r="5"/>
+            </svg>
+            <div class="chart-months"><span>JUL</span><span>AUG</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DEC</span></div>
+            <div class="panel-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Illustrative performance · no real investment.</div>
+          </section>
+        </div>
+
+        <section id="activity" class="card transactions" aria-labelledby="activity-title">
+          <div class="section-head"><h2 id="activity-title">Recent activity</h2><span class="section-tag">SIMULATED TRANSACTIONS</span></div>
+          <table class="transaction-table">
+            <thead><tr><th>DESCRIPTION</th><th>DATE</th><th>AMOUNT (USD)</th></tr></thead>
+            <tbody>
+              <tr><td><div class="transaction-title"><span class="transaction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 8.5h-2.1a3 3 0 0 0 0 6H19"/><path d="M5 6.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/></svg></span><span>Monthly savings contribution<div class="transaction-sub">Savings goal · Rainy day fund</div></span></div></td><td>Dec 12, 2025</td><td class="amount positive">+$250.00</td></tr>
+              <tr><td><div class="transaction-title"><span class="transaction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span><span>Simulated portfolio growth<div class="transaction-sub">Investment account · Demo return</div></span></div></td><td>Dec 10, 2025</td><td class="amount positive">+$86.40</td></tr>
+              <tr><td><div class="transaction-title"><span class="transaction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8m-4-3v3M7 9h.01M11 9h.01"/></svg></span><span>Laptop goal allocation<div class="transaction-sub">Savings goal · New laptop</div></span></div></td><td>Dec 08, 2025</td><td class="amount neutral">−$75.00</td></tr>
+              <tr><td><div class="transaction-title"><span class="transaction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 8.5h-2.1a3 3 0 0 0 0 6H19"/><path d="M5 6.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/></svg></span><span>Monthly savings contribution<div class="transaction-sub">Savings goal · Rainy day fund</div></span></div></td><td>Dec 01, 2025</td><td class="amount positive">+$250.00</td></tr>
+            </tbody>
+          </table>
+          <div class="panel-foot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Example activity only · no real funds moved.</div>
+        </section>
+
+        <section id="profile" class="profile-section" aria-label="Profile and account information">
+          <article class="card profile-card">
+            <div class="section-head"><h2>Profile</h2><span class="section-tag">DEMO PROFILE</span></div>
+            <div class="profile-person"><div class="profile-avatar" aria-hidden="true">JD</div><div><div class="profile-name">Jordan Davis</div><div class="profile-email">jordan.davis@example.com · sample account</div></div></div>
+            <div class="profile-fields"><div><div class="field-label">ACCOUNT TYPE</div><div class="field-value">CHOCO Demo</div></div><div><div class="field-label">PREFERRED CURRENCY</div><div class="field-value">USD · US Dollar</div></div></div>
+          </article>
+          <article class="card account-card">
+            <div class="section-head"><h2>Account information</h2><span class="section-tag">SIMULATED</span></div>
+            <div class="account-list">
+              <div class="account-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Account balance<strong>$24,680.50 USD</strong></div>
+              <div class="account-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Account status<strong>Demo · Read-only</strong></div>
+              <div class="account-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Money movement<strong>Unavailable in demo</strong></div>
+            </div>
+          </article>
+        </section>
+
+        <footer class="page-foot">CHOCO demo · All financial figures are simulated USD. No real funds are held, invested, deposited, or withdrawn.</footer>
+      </main>
+    </div>
+  </div>
+
+  <nav class="mobile-nav" aria-label="Mobile navigation">
+    <a href="#overview" data-section="overview" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg><span>Home</span></a>
+    <a href="#savings" data-section="savings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 8.5h-2.1a3 3 0 0 0 0 6H19"/><path d="M5 6.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/></svg><span>Savings</span></a>
+    <a href="#investments" data-section="investments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg><span>Invest</span></a>
+    <a href="#activity" data-section="activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3.5h8l4 4V20a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2V5.5a2 2 0 0 1 2-2Z"/><path d="M14.5 3.8v4h4M8.5 12h7M8.5 16h7"/></svg><span>Activity</span></a>
+    <a href="#profile" data-section="profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></svg><span>Profile</span></a>
+  </nav>
+  <div class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const links = [...document.querySelectorAll('[data-section]')];
+      const sections = [...document.querySelectorAll('main section[id]')];
+      const toast = document.querySelector('.toast');
+      let toastTimer;
+
+      function setActive(id) {
+        links.forEach(link => {
+          const active = link.dataset.section === id;
+          link.classList.toggle('active', active);
+          if (active) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+      }
+
+      links.forEach(link => link.addEventListener('click', event => {
+        const target = document.getElementById(link.dataset.section);
+        if (!target) return;
+        event.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', `#${link.dataset.section}`);
+        setActive(link.dataset.section);
+      }));
+
+      document.querySelector('[data-go="profile"]').addEventListener('click', () => {
+        document.getElementById('profile').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        history.replaceState(null, '', '#profile');
+        setActive('profile');
+      });
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible) setActive(visible.target.id);
+        }, { rootMargin: '-25% 0px -60% 0px', threshold: [0, .15, .4, .7] });
+        sections.forEach(section => observer.observe(section));
+      }
+
+      if (location.hash && document.querySelector(location.hash)) setActive(location.hash.slice(1));
+      window.addEventListener('hashchange', () => {
+        const id = location.hash.slice(1);
+        if (document.getElementById(id)) { setActive(id); document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+      });
+
+      // Demo UI feedback only. This page intentionally has no money movement controls.
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+      }
+      document.querySelectorAll('.brand').forEach(brand => brand.addEventListener('click', event => {
+        if (location.hash === '#overview' || location.hash === '') {
+          event.preventDefault();
+          document.getElementById('overview').scrollIntoView({ behavior: 'smooth' });
+          showToast('You’re viewing the CHOCO demo dashboard.');
+          setActive('overview');
+        }
+      }));
+    })();
+  </script>
+</body>
+</html>
