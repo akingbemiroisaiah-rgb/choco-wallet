@@ -466,13 +466,13 @@
           <article class="balance-card" aria-label="Simulated total demo balance">
             <div class="balance-top"><span class="balance-label">TOTAL DEMO BALANCE</span><span class="sim-pill">SIMULATED</span></div>
             <div class="balance-value" id="demo-balance" aria-live="polite">$24,680.50</div><div class="balance-sub">USD · simulated demo balance</div>
-            <div class="balance-bottom"><span aria-hidden="true">↗</span><span class="rise">+$1,240.00</span><span>this month · simulated</span></div>
+            <div class="balance-bottom"><span aria-hidden="true">↗</span><span class="rise">+$1,240.00</span><span>this month · simulated</span><span class="locked"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>Demo only · no real money</span></div>
           </article>
           <div class="balance-actions" aria-label="Simulated demo balance actions">
             <button class="balance-action deposit-action" type="button" data-open-transaction="deposit">DEPOSIT</button>
             <button class="balance-action withdraw-action" type="button" data-open-transaction="withdraw">WITHDRAW</button>
           </div>
-          <p class="transaction-notice">Demo only · no real money</p>
+          <p class="transaction-notice"><strong>SIMULATED DEMO TRANSACTION</strong> · Temporary page-only balance; no payment is sent.</p>
           <div class="metric-grid" aria-label="Simulated account summary">
             <article class="card metric-card"><div class="metric-head"><span>Savings balance · USD demo</span><span class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 8.5h-2.1a3 3 0 0 0 0 6H19"/><path d="M5 6.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/></svg></span></div><div class="metric-value">$15,250.00</div><div class="metric-change">+$500 this month · simulated</div></article>
             <article class="card metric-card"><div class="metric-head"><span>Investments · USD demo</span><span class="metric-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span></div><div class="metric-value">$9,430.50</div><div class="metric-change">+4.8% simulated return</div></article>
@@ -509,7 +509,7 @@
         <section id="activity" class="card transactions" aria-labelledby="activity-title">
           <div class="section-head"><h2 id="activity-title">Recent activity</h2><span class="section-tag">SIMULATED TRANSACTIONS</span></div>
           <table class="transaction-table">
-            <thead><tr><th>DESCRIPTION</th><th>DATE</th><th>AMOUNT (USD)</th></tr></thead>
+            <thead><tr><th>DESCRIPTION</th><th>DATE</th><th>AMOUNT / CURRENCY</th></tr></thead>
             <tbody id="activity-rows" aria-live="polite">
               <tr><td><div class="transaction-title"><span class="transaction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M19 8.5h-2.1a3 3 0 0 0 0 6H19"/><path d="M5 6.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z"/></svg></span><span>Monthly savings contribution<div class="transaction-sub">Savings goal · Rainy day fund</div></span></div></td><td>Dec 12, 2025</td><td class="amount positive">+$250.00</td></tr>
               <tr><td><div class="transaction-title"><span class="transaction-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V5M4 19h17"/><path d="m7 15 4-4 3 2 6-7"/></svg></span><span>Simulated portfolio growth<div class="transaction-sub">Investment account · Demo return</div></span></div></td><td>Dec 10, 2025</td><td class="amount positive">+$86.40</td></tr>
@@ -538,7 +538,7 @@
           </article>
         </section>
 
-        <footer class="page-foot">CHOCO demo · All financial figures are simulated USD. No real funds are held, invested, deposited, or withdrawn.</footer>
+        <footer class="page-foot">CHOCO demo · Financial figures are simulated. The balance and investments use USD; demo withdrawals use NGN and a fixed simulated conversion rate. No real funds move.</footer>
       </main>
     </div>
   </div>
@@ -557,14 +557,14 @@
       <div id="transaction-amount-step">
         <p class="transaction-dialog-copy" id="transaction-copy">Enter a demo amount in USD to review the simulated balance change.</p>
         <form class="transaction-form" id="transaction-amount-form" novalidate>
-          <div class="transaction-field"><label for="transaction-bank">Bank or digital wallet</label><select class="transaction-select" id="transaction-bank" required><option value="">Select a bank or wallet</option><option>Access Bank</option><option>GTBank</option><option>UBA</option><option>Zenith Bank</option><option>First Bank</option><option>Fidelity Bank</option><option>FCMB</option><option>Stanbic IBTC</option><option>Sterling Bank</option><option>Wema Bank</option><option>Union Bank</option><option>Ecobank</option><option>Polaris Bank</option><option>Keystone Bank</option><option>Opay</option><option>PalmPay</option><option>Moniepoint</option><option>Jaiz Bank</option><option>Instant Money</option></select></div>
+          <div class="transaction-field"><label for="transaction-bank">Bank or digital wallet</label><select class="transaction-select" id="transaction-bank" required><option value="">Select a bank or wallet</option><option>Access Bank</option><option>GTBank</option><option>UBA</option><option>Zenith Bank</option><option>First Bank</option><option>Fidelity Bank</option><option>FCMB</option><option>Stanbic IBTC</option><option>Sterling Bank</option><option>Wema Bank</option><option>Union Bank</option><option>Ecobank</option><option>Polaris Bank</option><option>Keystone Bank</option><option>Opay</option><option>PalmPay</option><option>Moniepoint</option><option>Jaiz Bank</option></select></div>
           <div class="transaction-fields-grid">
             <div class="transaction-field"><label for="transaction-account-name">Account name</label><input class="transaction-text-input" id="transaction-account-name" type="text" maxlength="60" autocomplete="off" placeholder="Demo account name" required></div>
             <div class="transaction-field"><label for="transaction-account-number">Account number</label><input class="transaction-text-input" id="transaction-account-number" type="text" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" autocomplete="off" placeholder="10-digit demo number" required></div>
           </div>
           <p class="transaction-field-hint">Use fictional demo details only. These fields stay in this page and are cleared when you close the form.</p>
-          <label for="transaction-amount">Amount in USD</label>
-          <div class="transaction-amount-wrap" id="transaction-amount-wrap"><span class="transaction-currency">$</span><input class="transaction-amount" id="transaction-amount" name="amount" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" placeholder="0.00" autocomplete="off" required></div>
+          <label for="transaction-amount" id="transaction-amount-label">Amount in USD</label>
+          <div class="transaction-amount-wrap" id="transaction-amount-wrap"><span class="transaction-currency" id="transaction-currency-symbol">$</span><input class="transaction-amount" id="transaction-amount" name="amount" type="number" inputmode="decimal" min="0.01" max="1000000" step="0.01" placeholder="0.00" autocomplete="off" required></div>
           <p class="transaction-form-error" id="transaction-error" role="alert"></p>
           <div class="transaction-balance"><span>Current simulated balance</span><strong id="transaction-current-balance">$24,680.50 USD</strong></div>
           <div class="transaction-actions"><button class="transaction-button" type="button" data-close-transaction>Cancel</button><button class="transaction-button primary" type="submit" id="transaction-review">Review demo transaction</button></div>
@@ -572,7 +572,7 @@
       </div>
       <div id="transaction-confirm-step" hidden>
         <p class="transaction-dialog-copy">Review the simulated change. Your balance will update only after you confirm.</p>
-        <div class="transaction-summary"><div class="transaction-summary-label" id="transaction-summary-label">DEMO DEPOSIT</div><div class="transaction-summary-value" id="transaction-summary-amount">+$0.00</div><div class="transaction-summary-line"><span>Bank / wallet</span><strong id="transaction-summary-bank">—</strong></div><div class="transaction-summary-line"><span>Account name</span><strong id="transaction-summary-account-name">—</strong></div><div class="transaction-summary-line"><span>Account number</span><strong id="transaction-summary-account-number">—</strong></div><div class="transaction-balance"><span>New simulated balance</span><strong id="transaction-new-balance">$24,680.50 USD</strong></div></div>
+        <div class="transaction-summary"><div class="transaction-summary-label" id="transaction-summary-label">DEMO DEPOSIT</div><div class="transaction-summary-value" id="transaction-summary-amount">+$0.00 USD</div><div class="transaction-summary-line"><span>Bank / wallet</span><strong id="transaction-summary-bank">—</strong></div><div class="transaction-summary-line"><span>Account name</span><strong id="transaction-summary-account-name">—</strong></div><div class="transaction-summary-line"><span>Account number</span><strong id="transaction-summary-account-number">—</strong></div><div class="transaction-summary-line" id="transaction-fx-line" hidden><span>USD balance adjustment</span><strong id="transaction-usd-adjustment">−$0.00 USD</strong></div><p class="transaction-field-hint" id="transaction-fx-rate" hidden>Fixed demo conversion rate · not a live exchange rate.</p><div class="transaction-balance"><span>New simulated balance</span><strong id="transaction-new-balance">$24,680.50 USD</strong></div></div>
         <div class="transaction-actions"><button class="transaction-button" type="button" id="transaction-back">Back</button><button class="transaction-button primary" type="button" id="transaction-confirm">Confirm simulated transaction</button></div>
       </div>
       <div id="transaction-success-step" hidden>
@@ -594,6 +594,7 @@
       let toastTimer;
       let registeredDemoProfile = null;
       const initialDemoBalance = 24680.50;
+      const ngnPerDemoUsd = 1500;
       let demoBalance = initialDemoBalance;
       let pendingDemoTransaction = null;
       let transactionOpener = null;
@@ -603,15 +604,19 @@
       const transactionAccountName = document.getElementById('transaction-account-name');
       const transactionAccountNumber = document.getElementById('transaction-account-number');
       const money = value => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
+      const moneyNgn = value => new Intl.NumberFormat('en-NG', { style: 'currency', currency: 'NGN', minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
 
       function evaluateDemoTransaction(type, amount, balance) {
         if (type !== 'deposit' && type !== 'withdraw') return { valid: false, error: 'Choose a valid demo transaction.' };
-        if (!Number.isFinite(amount) || amount <= 0) return { valid: false, error: 'Enter an amount greater than $0.00.' };
-        if (amount > 1000000) return { valid: false, error: 'The demo limit is $1,000,000.00 per transaction.' };
+        if (!Number.isFinite(amount) || amount <= 0) return { valid: false, error: 'Enter an amount greater than zero.' };
+        if (amount > 1000000) return { valid: false, error: `The demo limit is ${type === 'withdraw' ? '₦' : '$'}1,000,000.00 per transaction.` };
         const cents = Math.round(amount * 100);
         const balanceCents = Math.round(balance * 100);
-        if (type === 'withdraw' && cents > balanceCents) return { valid: false, error: 'The amount exceeds the simulated demo balance.' };
-        return { valid: true, amount: cents / 100, balance: (balanceCents + (type === 'deposit' ? cents : -cents)) / 100 };
+        const usdAdjustmentCents = type === 'withdraw' ? Math.round(cents / ngnPerDemoUsd) : 0;
+        if (type === 'withdraw' && usdAdjustmentCents < 1) return { valid: false, error: 'The demo withdrawal must convert to at least $0.01 USD.' };
+        if (type === 'withdraw' && usdAdjustmentCents > balanceCents) return { valid: false, error: 'The converted amount exceeds the simulated USD balance.' };
+        const nextBalanceCents = type === 'deposit' ? balanceCents + cents : balanceCents - usdAdjustmentCents;
+        return { valid: true, amount: cents / 100, currency: type === 'withdraw' ? 'NGN' : 'USD', usdAdjustment: usdAdjustmentCents / 100, balance: nextBalanceCents / 100 };
       }
 
       function validateDemoAccountDetails(bank, accountName, accountNumber) {
@@ -633,6 +638,8 @@
         document.getElementById('transaction-amount-form').reset();
         document.getElementById('transaction-error').textContent = '';
         document.getElementById('transaction-amount-wrap').classList.remove('invalid');
+        document.getElementById('transaction-fx-line').hidden = true;
+        document.getElementById('transaction-fx-rate').hidden = true;
         [transactionBank, transactionAccountName, transactionAccountNumber].forEach(field => field.classList.remove('invalid'));
         document.getElementById('transaction-amount-step').hidden = false;
         document.getElementById('transaction-confirm-step').hidden = true;
@@ -649,6 +656,11 @@
           ? 'Enter a demo amount to add to the temporary simulated balance.'
           : 'Enter a demo amount to subtract from the temporary simulated balance.';
         document.getElementById('transaction-review').textContent = type === 'deposit' ? 'Review demo deposit' : 'Review demo withdrawal';
+        document.getElementById('transaction-amount-label').textContent = type === 'withdraw' ? 'Amount in NGN' : 'Amount in USD';
+        document.getElementById('transaction-currency-symbol').textContent = type === 'withdraw' ? '₦' : '$';
+        transactionAmount.value = type === 'withdraw' ? '15000' : '';
+        document.getElementById('transaction-fx-line').hidden = type !== 'withdraw';
+        document.getElementById('transaction-fx-rate').hidden = type !== 'withdraw';
         renderDemoBalance();
         transactionModal.hidden = false;
         document.getElementById('transaction-amount-step').hidden = false;
@@ -679,10 +691,14 @@
         if (!result.valid) { transactionAmount.focus(); return; }
         pendingDemoTransaction = { ...pendingDemoTransaction, amount: result.amount, nextBalance: result.balance, bank: transactionBank.value, accountName, accountNumber };
         document.getElementById('transaction-summary-label').textContent = `DEMO ${pendingDemoTransaction.type.toUpperCase()}`;
-        document.getElementById('transaction-summary-amount').textContent = `${pendingDemoTransaction.type === 'deposit' ? '+' : '−'}${money(result.amount)}`;
+        document.getElementById('transaction-summary-amount').textContent = `${pendingDemoTransaction.type === 'deposit' ? '+' : '−'}${pendingDemoTransaction.type === 'withdraw' ? moneyNgn(result.amount) : money(result.amount)}`;
         document.getElementById('transaction-summary-bank').textContent = pendingDemoTransaction.bank;
         document.getElementById('transaction-summary-account-name').textContent = pendingDemoTransaction.accountName;
         document.getElementById('transaction-summary-account-number').textContent = `••••••${pendingDemoTransaction.accountNumber.slice(-4)}`;
+        if (pendingDemoTransaction.type === 'withdraw') {
+          document.getElementById('transaction-usd-adjustment').textContent = `−${money(result.usdAdjustment)} USD`;
+          document.getElementById('transaction-fx-rate').textContent = `Fixed demo rate: ₦${ngnPerDemoUsd.toLocaleString('en-NG', { minimumFractionDigits: 2 })} = $1.00 USD · not a live exchange rate.`;
+        }
         document.getElementById('transaction-new-balance').textContent = `${money(result.balance)} USD`;
         document.getElementById('transaction-amount-step').hidden = true;
         document.getElementById('transaction-confirm-step').hidden = false;
@@ -719,7 +735,7 @@
         tag.textContent = 'SIMULATED';
         const sub = document.createElement('div');
         sub.className = 'transaction-sub';
-        sub.textContent = `${pendingDemoTransaction.bank} · ••••••${pendingDemoTransaction.accountNumber.slice(-4)} · SIMULATED ONLY`;
+        sub.textContent = `${pendingDemoTransaction.bank} · ••••••${pendingDemoTransaction.accountNumber.slice(-4)} · ${pendingDemoTransaction.type === 'withdraw' ? `USD balance −${money(result.usdAdjustment)} at fixed demo rate` : 'SIMULATED ONLY'}`;
         textWrap.append(tag, sub);
         titleWrap.append(icon, textWrap);
         description.append(titleWrap);
@@ -727,7 +743,9 @@
         date.textContent = new Intl.DateTimeFormat('en-US', { month: 'short', day: '2-digit', year: 'numeric' }).format(new Date());
         const amount = document.createElement('td');
         amount.className = `amount ${pendingDemoTransaction.type === 'deposit' ? 'positive' : 'demo-withdrawal'}`;
-        amount.textContent = `${pendingDemoTransaction.type === 'deposit' ? '+' : '−'}${money(result.amount)}`;
+        amount.textContent = pendingDemoTransaction.type === 'withdraw'
+          ? `−${moneyNgn(result.amount)} NGN`
+          : `+${money(result.amount)} USD`;
         row.append(description, date, amount);
         document.getElementById('activity-rows').prepend(row);
         document.getElementById('transaction-confirm-step').hidden = true;
