@@ -348,6 +348,31 @@
       .auth-mobile-brand { margin-bottom: 30px; }
     }
   </style>
+
+<style id="choco-blue-theme">
+  :root { color-scheme: dark; }
+  html, body { min-height: 100%; background: #071b3a !important; }
+  body {
+    color: #ffffff !important;
+    background: radial-gradient(ellipse at top, #123d78 0%, #0a2852 42%, #06162f 100%) fixed !important;
+  }
+  body, body * { scrollbar-color: #2d65a8 #071b3a; }
+  main, section, .container, .dashboard, .app, .page, .content, .wrapper {
+    background-color: transparent;
+  }
+  .card, .panel, .widget, .stat-card, .balance-card, .modal, .box {
+    background: rgba(16, 53, 101, .88) !important;
+    border-color: rgba(139, 190, 255, .22) !important;
+    color: #fff !important;
+  }
+  h1, h2, h3, h4, p, label, span, small, strong { color: inherit; }
+  input, textarea, select {
+    background: #0b2b55 !important; color: #fff !important;
+    border-color: #3978bd !important;
+  }
+  input::placeholder, textarea::placeholder { color: #b5c9e3 !important; }
+</style>
+
 </head>
 <body>
   <section class="auth-shell" id="auth-shell" aria-label="CHOCO preview account access">
