@@ -604,7 +604,7 @@
         if (amount > 1000000) return { valid: false, error: 'The limit is $1,000,000.00 per entry.' };
         const cents = Math.round(amount * 100);
         const balanceCents = Math.round(balance * 100);
-        if (type === 'withdraw' && amount !== 500000) return { valid: false, error: 'CHOCO preview withdrawal requests are fixed at $100,000.' };
+        if (type === 'withdraw' && amount !== 100000) return { valid: false, error: 'CHOCO preview withdrawal requests are fixed at $100,000.' };
         if (type === 'withdraw' && cents > balanceCents) return { valid: false, error: 'The withdrawal exceeds the available example balance.' };
         const feeCents = 0;
         if (type === 'withdraw' && cents <= feeCents) return { valid: false, error: 'The withdrawal must be greater than the disclosed fee.' };
